@@ -22,6 +22,7 @@ import {
 } from '../data/attacks';
 import { tea1, tea1ExpandIv, tea1Inner } from '../tea1/core';
 import { TEA1_REGISTER_BITS, tea1InitKeyRegister, traceTea1KeyLoad } from '../tea1/keyload';
+import { readingSectionMarkup } from '../reading';
 
 const KAT_FRAME = 0x11111111;
 const KAT_KEY = new Uint8Array(10);
@@ -989,6 +990,22 @@ wallMultiplier.addEventListener('input', renderWall);
 
 // [extension] A sourced jurisdiction map can join this view model as a fourth tab.
 const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+const challengeShell = requireElement<HTMLElement>('challenge');
+const challengeTab = requireElement<HTMLButtonElement>('tab-challenge');
+const challengeCallout = document.querySelector<HTMLAnchorElement>('.challenge-callout a');
+const reading = requireElement<HTMLElement>('lecture-reading');
+reading.innerHTML = readingSectionMarkup();
+
+let challengeMount: Promise<void> | undefined;
+function mountChallenge(): Promise<void> {
+  if (challengeMount) return challengeMount;
+  challengeMount = import('../student-challenge').then(({ mountExportGradeChallenge }) => {
+    challengeShell.replaceChildren();
+    mountExportGradeChallenge(challengeShell);
+  });
+  return challengeMount;
+}
+
 function activateTab(nextTab: HTMLButtonElement, focus = false): void {
   for (const tab of tabs) {
     const selected = tab === nextTab;
@@ -996,6 +1013,7 @@ function activateTab(nextTab: HTMLButtonElement, focus = false): void {
     tab.tabIndex = selected ? 0 : -1;
     requireElement<HTMLElement>(tab.getAttribute('aria-controls')!).hidden = !selected;
   }
+  if (nextTab === challengeTab) void mountChallenge();
   if (focus) nextTab.focus();
 }
 
@@ -1014,9 +1032,27 @@ tabs.forEach((tab, index) => {
   });
 });
 
+function routeChallengeHash(): void {
+  const legacy = location.hash === '#student-adversary' || location.hash === '#attack-challenge';
+  if (legacy) history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+  if (legacy || location.hash === '#challenge' || location.hash.startsWith('#share=')) {
+    activateTab(challengeTab);
+    void mountChallenge().then(() => challengeShell.scrollIntoView({ block: 'start' }));
+  }
+}
+
+challengeCallout?.addEventListener('click', (event) => {
+  event.preventDefault();
+  if (location.hash !== '#challenge') history.pushState(null, '', '#challenge');
+  activateTab(challengeTab);
+  void mountChallenge().then(() => challengeShell.scrollIntoView({ block: 'start' }));
+});
+window.addEventListener('hashchange', routeChallengeHash);
+
 renderCipher();
 renderReduction();
 prepareAttackPreview();
 buildTierControls();
 renderWall();
 renderPaper();
+routeChallengeHash();

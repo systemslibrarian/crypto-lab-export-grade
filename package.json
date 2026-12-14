@@ -10,7 +10,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "test:a11y": "playwright test"
+    "test:python": "python3 -m unittest discover -s python/tests -v",
+    "test:e2e": "playwright test",
+    "test:a11y": "playwright test",
+    "test:challenge-mutations": "node scripts/check-challenge-mutations.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -23,5 +26,8 @@
   },
   "allowScripts": {
     "esbuild@0.28.1": true
+  },
+  "dependencies": {
+    "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#b70969fc88ded0ca8c983a9d1874f720072fbbd8"
   }
 }

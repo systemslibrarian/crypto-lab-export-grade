@@ -8,6 +8,11 @@ import { assertThisLab } from './identity';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 export const NARROW = { width: 380, height: 800 };
+const CHALLENGE_NEGATIVE = `def recover(oracle) -> bytes:
+    public = oracle.info()
+    oracle.keystream({"register": public["window_start"], "count": public["known_bytes"]})
+    return bytes(4)
+`;
 
 export function watchPageErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -181,7 +186,7 @@ export async function boot(page: Page): Promise<void> {
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('main#app')).toHaveCount(1);
   await expect(page.locator('a.cl-skip-link')).toHaveAttribute('href', '#app');
-  await expect(page.getByRole('tab')).toHaveCount(5);
+  await expect(page.getByRole('tab')).toHaveCount(6);
   await expect(page.getByRole('tab', { name: /The Cipher/ })).toHaveAttribute(
     'aria-selected',
     'true',
@@ -191,6 +196,9 @@ export async function boot(page: Page): Promise<void> {
   await expect(page.locator('#pane-break')).toBeHidden();
   await expect(page.locator('#pane-wall')).toBeHidden();
   await expect(page.locator('#pane-paper')).toBeHidden();
+  await expect(page.locator('#challenge')).toBeHidden();
+  await expect(page.locator('#lecture-reading')).toBeVisible();
+  await expect(page.locator('main #lecture-reading')).toHaveCount(0);
   await expect(page.locator('#kat-verdict')).toHaveAttribute('data-kat', 'pass');
   await expect(
     page.locator('#theme-toggle, #themeToggle, .theme-toggle, [data-theme-toggle]'),
@@ -294,6 +302,22 @@ export async function driveAllStates(page: Page, viewportLabel: string): Promise
 
   await page.locator('.attack-table').scrollIntoViewIfNeeded();
   await scanAt('sourced attack table in view');
+
+  // Final Challenge tab: one measured result and one fail-closed error.
+  await page.getByRole('tab', { name: /Challenge/ }).click();
+  await expect(page.locator('#student-code')).toBeVisible({ timeout: 180_000 });
+  await page.locator('#student-code').fill(CHALLENGE_NEGATIVE);
+  await page.locator('#student-trials').fill('10');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 180_000 });
+  await expect(page.locator('#student-wins')).toHaveText('0');
+  await scanAt('Challenge with one measured rejected-register result');
+
+  await page.locator('#student-code').fill("def recover(oracle) -> bytes:\n    raise ValueError('a11y probe')\n");
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+  await expect(page.locator('#student-state')).toContainText('a11y probe');
+  await scanAt('Challenge with a fail-closed student exception');
 
   await page.getByRole('tab', { name: /The Cipher/ }).click();
   await page.getByRole('tab', { name: /The Cipher/ }).hover();

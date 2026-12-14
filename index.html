@@ -172,6 +172,10 @@
           </aside>
         </header>
 
+        <aside class="challenge-callout" aria-label="Challenge entry">
+          <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+        </aside>
+
         <section class="field-note" aria-labelledby="field-note-title">
           <div>
             <p class="section-kicker">FIELD NOTE / TETRA AIR INTERFACE</p>
@@ -202,6 +206,9 @@
           </button>
           <button id="tab-paper" class="lab-tab" type="button" role="tab" aria-selected="false" aria-controls="pane-paper" tabindex="-1">
             <span>05</span> Paper vs Practice
+          </button>
+          <button id="tab-challenge" class="lab-tab" type="button" role="tab" aria-selected="false" aria-controls="challenge" tabindex="-1">
+            <span>06</span> Challenge
           </button>
         </div>
 
@@ -300,7 +307,7 @@
               <p class="section-kicker">PANE 03 / SEARCH AND RECORD</p>
               <h2>The Break</h2>
             </div>
-            <p>For browser tractability, the page selects the 2<sup>16</sup> window containing its local fixture's register. Every candidate in that window is checked with the same TEA1 core; the full space contains 65,536 such windows.</p>
+            <p>For browser tractability, the page selects the 2<sup>16</sup> window containing its local fixture's register. Every candidate in that window is checked with the same TEA1 core; the full space contains 65,536 such windows. The reduction alone does not disclose traffic: passive validation needs the public frame plus enough known plaintext and ciphertext to derive keystream.</p>
           </div>
 
           <div class="attack-workbench">
@@ -512,7 +519,7 @@
               <li>&ldquo;Practically secure&rdquo; here is scoped to published cryptanalysis <em>of the AES algorithm</em>. It says nothing about any implementation: padding oracles, nonce reuse, and timing side channels break real systems whose block cipher is untouched. See <a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">AES Modes</a> and <a href="https://systemslibrarian.github.io/crypto-lab-blind-oracle/">Blind Oracle</a>.</li>
               <li>Full-round key recovery only. The reduced-round attack frontier and what round counts buy is the security-margin view, and it belongs to <a href="https://systemslibrarian.github.io/crypto-lab-iron-serpent/">Iron Serpent</a> &mdash; this pane does not restate it.</li>
               <li>Related-key attacks need access under keys with specified relationships, beyond ordinary access under one secret key. Whether a protocol exposes that capability depends on its key derivation and interfaces.</li>
-              <li>The six 2014 rows use the paper&rsquo;s &ldquo;without sieve-in-the-middle&rdquo; (SIM) column. Its higher-memory SIM variants reduce the full-codebook times further, to 2^125.35, 2^189.31 and 2^253.82, using 2^64 memory units. Thus 2.49 bits is the largest advantage in the selected rows, not a best-known bound for AES.</li>
+              <li>The six 2014 rows use the paper&rsquo;s &ldquo;without sieve-in-the-middle&rdquo; (SIM) column. Its higher-memory SIM variants reduce the full-codebook times further, to 2^125.31, 2^189.31 and 2^253.82, using 2^64 memory units. The selected without-SIM rows top out at a 2.49-bit advantage; the same paper&rsquo;s AES-128 SIM result reaches 2.69 bits under its stated model. Neither is a best-known bound for AES.</li>
               <li>Classical figures only. Quantum search changes the exponent; this pane does not model it. See <a href="https://systemslibrarian.github.io/crypto-lab-grover/">Grover</a>.</li>
               <li>Nothing here certifies any deployed system, and nothing here transfers TEA1&rsquo;s weakness to AES. The two ciphers share a page, not a flaw.</li>
             </ul>
@@ -527,11 +534,16 @@
           </nav>
         </section>
 
-        <footer class="scripture-footer">
-          <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
-        </footer>
+        <section id="challenge" class="lab-pane challenge-shell" role="tabpanel" aria-labelledby="tab-challenge" tabindex="0" hidden>
+          <h2 id="challenge-shell-title">Challenge</h2>
+          <p class="challenge-loading">The shared Python workspace loads when you open this tab.</p>
+        </section>
       </div>
     </main>
+    <section id="lecture-reading" class="reading-section page-shell" aria-labelledby="lecture-reading-title"></section>
+    <footer class="scripture-footer page-shell">
+      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

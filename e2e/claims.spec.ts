@@ -718,8 +718,12 @@ test('the AES comparison names its selected columns and the unmeasured cost assu
   await expect(page.locator('#contrast-aes')).toContainText('AES-192');
   await expect(page.locator('#pane-paper')).toContainText('not a continuously updated attack frontier');
   await expect(page.locator('#pane-paper')).toContainText('without sieve-in-the-middle');
+  await expect(page.locator('#pane-paper')).toContainText('2^125.31');
+  await expect(page.locator('#pane-paper')).toContainText('2.69 bits');
   await expect(page.locator('#pane-paper')).toContainText('2^189.31');
   await expect(page.locator('#pane-paper')).toContainText('not an AES timing measurement');
   await expect(page.locator('#pane-paper')).not.toContainText('no protocol hands');
   await expect(page.locator('#pane-paper')).not.toContainText('fastest known');
+  await page.getByRole('tab', { name: /The Break/ }).click();
+  await expect(page.locator('#pane-break')).toContainText('passive validation needs the public frame');
 });

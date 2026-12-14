@@ -384,6 +384,61 @@ td:last-child { color: var(--signal); }
 .scripture-footer { padding: 2rem 0; border-top: 1px solid var(--border); color: var(--text-muted); text-align: center; font-size: 0.82rem; }
 .scripture-footer p { margin: 0; }
 
+/* Shared rollout additions: the slim entry follows the unchanged hero; the
+ * workspace remains the final tab, and reading stays outside <main>. */
+.challenge-callout {
+  margin: -0.45rem 0 1.5rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--accent) 8%, var(--surface));
+}
+.challenge-callout a {
+  color: #ffb7c1;
+  font-weight: 700;
+  text-decoration: none;
+}
+.challenge-callout a:hover { text-decoration: underline; text-underline-offset: 0.2rem; }
+.challenge-shell { scroll-margin-top: 5rem; }
+.challenge-shell.student-workspace {
+  --student-accent: var(--accent);
+  --student-accent-hover: #ff9aaa;
+  --student-accent-ink: #1b060a;
+  --student-bg: var(--background);
+  --student-bg-raised: var(--surface-raised);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-soft);
+  --student-border: var(--border);
+  --student-border-strong: var(--border-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-muted);
+  --student-ok: var(--success);
+  --student-warning: var(--warning);
+  --student-alarm: var(--alarm);
+  --student-mono: var(--mono);
+  --student-display: var(--sans);
+}
+.reading-section {
+  margin-block: 1rem 2rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border-block: 1px solid var(--border);
+  background: var(--surface);
+}
+.reading-section h2 {
+  display: inline-block;
+  margin: 0;
+  padding-bottom: 0.35rem;
+  border-bottom: 3px solid var(--accent);
+}
+.reading-section > p,
+.reading-why { color: var(--text-dim); line-height: 1.6; }
+.reading-list { display: grid; gap: 1.25rem; padding-left: 1.3rem; }
+.reading-list li { padding-left: 0.3rem; line-height: 1.6; }
+.reading-section a,
+.reading-refs { color: #ffb7c1; font-weight: 700; }
+.reading-why { margin: 0.4rem 0 0; }
+
 /* --- Exhibit 5 (The Wall) and Exhibit 6 (Paper vs Practice) ---------------- */
 
 .wall-absent { border-color: var(--warning); color: var(--warning); }
