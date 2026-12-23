@@ -1,0 +1,34 @@
+{
+  "checkedUtc": "2026-12-13",
+  "scope": "One record for every DOI in src/reading.json, carried over from the notes this repository already kept in src/reading.ts and README.md: the relevant sections were read from the Master Catalog copies, and the DOI metadata was checked with Crossref on 2026-12-13. Nothing was looked up again when this file was made. No change to cryptographic code, attack exercises or research claims.",
+  "records": [
+    {
+      "doi": "10.6028/NIST.FIPS.197-upd1",
+      "title": "Advanced Encryption Standard (AES)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": 2023,
+      "venue": "Federal Information Processing Standards Publication 197-upd1",
+      "catalogId": "CL11485",
+      "citation": "National Institute of Standards and Technology (US), “Advanced Encryption Standard (AES),” Federal Information Processing Standards Publication 197-upd1, 2023.",
+      "verifiedWith": "Crossref",
+      "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1007/978-3-642-10366-7_1",
+      "title": "Related-Key Cryptanalysis of the Full AES-192 and AES-256",
+      "authors": [
+        "Alex Biryukov",
+        "Dmitry Khovratovich"
+      ],
+      "year": 2009,
+      "venue": "Advances in Cryptology — ASIACRYPT 2009, Lecture Notes in Computer Science",
+      "pages": "1-18",
+      "catalogId": "EP2009-0317",
+      "citation": "Alex Biryukov and Dmitry Khovratovich, “Related-Key Cryptanalysis of the Full AES-192 and AES-256,” Advances in Cryptology — ASIACRYPT 2009, Lecture Notes in Computer Science, 2009, pp. 1–18.",
+      "verifiedWith": "Crossref",
+      "checkedUtc": "2026-12-13"
+    }
+  ]
+}

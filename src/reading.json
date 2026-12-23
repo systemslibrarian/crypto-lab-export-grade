@@ -1,0 +1,51 @@
+[
+  {
+    "label": "The Cipher, The Reduction, The Break, Challenge",
+    "citation": "Carlo Meijer, Wouter Bokslag and Jos Wetzels, “All cops are broadcasting: TETRA under scrutiny,” 32nd USENIX Security Symposium, 2023, pp. 7463–7479.",
+    "doi": null,
+    "officialSource": "https://www.usenix.org/conference/usenixsecurity23/presentation/meijer",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "This repository lists the paper by its official USENIX page, as a source without a DOI (checked 2026-12-13).",
+    "catalogId": "CL21534",
+    "checkedUtc": "2026-12-13",
+    "note": "The Cipher: The TEA1 reverse engineering and cipher description ground the real generator used by this exhibit. The Reduction: The TEA1 analysis identifies the eighty-bit input’s reduction to a thirty-two-bit internal key register. The Break: The practical attack discussion explains how known keystream validates candidates after the effective key reduction. Challenge: The paper describes how TEA1 turns the 80-bit key into a 32-bit register. This Challenge recovers that register from known keystream; it does not recover the 80-bit key."
+  },
+  {
+    "label": "Paper vs Practice",
+    "citation": "National Institute of Standards and Technology (US), “Advanced Encryption Standard (AES),” Federal Information Processing Standards Publication 197-upd1, 2023.",
+    "doi": "10.6028/NIST.FIPS.197-upd1",
+    "catalogId": "CL11485",
+    "checkedUtc": "2026-12-13",
+    "note": "Paper vs Practice: The standard defines the three AES key sizes and full round counts used as this comparison’s brute-force baselines."
+  },
+  {
+    "label": "Paper vs Practice",
+    "citation": "Andrey Bogdanov, Dmitry Khovratovich and Christian Rechberger, “Biclique Cryptanalysis of the Full AES,” IACR Cryptology ePrint Archive, Report 2011/449, 2011.",
+    "doi": null,
+    "officialSource": "https://eprint.iacr.org/2011/449",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "This repository lists the paper by its official IACR ePrint page, as a source without a DOI (checked 2026-12-13).",
+    "catalogId": "CL232",
+    "checkedUtc": "2026-12-13",
+    "note": "Paper vs Practice: The summary tables give the full-round single-key biclique complexities plotted in the comparison."
+  },
+  {
+    "label": "Paper vs Practice",
+    "citation": "Andrey Bogdanov, Donghoon Chang, Mohona Ghosh and Somitra Kumar Sanadhya, “Bicliques with Minimal Data and Time Complexity for AES,” IACR Cryptology ePrint Archive, Report 2014/932, 2014.",
+    "doi": null,
+    "officialSource": "https://eprint.iacr.org/2014/932",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "This repository lists the paper by its official IACR ePrint page, as a source without a DOI (checked 2026-12-13).",
+    "catalogId": "EP2014-0932",
+    "checkedUtc": "2026-12-13",
+    "note": "Paper vs Practice: The tables separate without-SIM rows from higher-memory sieve-in-the-middle variants and support the displayed qualifications."
+  },
+  {
+    "label": "Paper vs Practice",
+    "citation": "Alex Biryukov and Dmitry Khovratovich, “Related-Key Cryptanalysis of the Full AES-192 and AES-256,” Advances in Cryptology — ASIACRYPT 2009, Lecture Notes in Computer Science, 2009, pp. 1–18.",
+    "doi": "10.1007/978-3-642-10366-7_1",
+    "catalogId": "EP2009-0317",
+    "checkedUtc": "2026-12-13",
+    "note": "Paper vs Practice: The attack model requires related keys and supplies the full-round AES-192 and AES-256 complexities shown here."
+  }
+]

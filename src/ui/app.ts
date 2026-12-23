@@ -22,7 +22,6 @@ import {
 } from '../data/attacks';
 import { tea1, tea1ExpandIv, tea1Inner } from '../tea1/core';
 import { TEA1_REGISTER_BITS, tea1InitKeyRegister, traceTea1KeyLoad } from '../tea1/keyload';
-import { readingSectionMarkup } from '../reading';
 
 const KAT_FRAME = 0x11111111;
 const KAT_KEY = new Uint8Array(10);
@@ -993,8 +992,6 @@ const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab
 const challengeShell = requireElement<HTMLElement>('challenge');
 const challengeTab = requireElement<HTMLButtonElement>('tab-challenge');
 const challengeCallout = document.querySelector<HTMLAnchorElement>('.challenge-callout a');
-const reading = requireElement<HTMLElement>('lecture-reading');
-reading.innerHTML = readingSectionMarkup();
 
 let challengeMount: Promise<void> | undefined;
 function mountChallenge(): Promise<void> {
@@ -1017,8 +1014,24 @@ function activateTab(nextTab: HTMLButtonElement, focus = false): void {
   if (focus) nextTab.focus();
 }
 
+/**
+ * A pointer click on a cell of the exhibit strip brings the top of the panel it
+ * opened to just under the sticky top bar. Keyboard activation (Enter or Space,
+ * a click with `detail` 0) and the arrow keys do not scroll, so the focused tab
+ * stays in view.
+ */
+function showPanelTop(tab: HTMLButtonElement): void {
+  const bar = document.querySelector<HTMLElement>('.cl-topbar')?.offsetHeight ?? 0;
+  const panel = requireElement<HTMLElement>(tab.getAttribute('aria-controls')!);
+  const top = panel.getBoundingClientRect().top + window.scrollY - bar - 12;
+  window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+}
+
 tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => activateTab(tab));
+  tab.addEventListener('click', (event) => {
+    activateTab(tab);
+    if (event.detail > 0) showPanelTop(tab);
+  });
   tab.addEventListener('keydown', (event) => {
     let nextIndex: number | null = null;
     if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
@@ -1041,6 +1054,14 @@ function routeChallengeHash(): void {
   }
 }
 
+/** Further reading's address was #lecture-reading; links shared with it still land there. */
+function routeReadingHash(): void {
+  if (location.hash === '#lecture-reading') history.replaceState(null, '', '#further-reading');
+  if (location.hash === '#further-reading') {
+    requireElement<HTMLElement>('further-reading').scrollIntoView({ block: 'start' });
+  }
+}
+
 challengeCallout?.addEventListener('click', (event) => {
   event.preventDefault();
   if (location.hash !== '#challenge') history.pushState(null, '', '#challenge');
@@ -1048,6 +1069,7 @@ challengeCallout?.addEventListener('click', (event) => {
   void mountChallenge().then(() => challengeShell.scrollIntoView({ block: 'start' }));
 });
 window.addEventListener('hashchange', routeChallengeHash);
+window.addEventListener('hashchange', routeReadingHash);
 
 renderCipher();
 renderReduction();
@@ -1056,3 +1078,4 @@ buildTierControls();
 renderWall();
 renderPaper();
 routeChallengeHash();
+routeReadingHash();

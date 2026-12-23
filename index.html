@@ -154,8 +154,8 @@
       </nav>
     </header>
 
-    <main id="app" tabindex="-1">
-      <div class="page-shell">
+    <div class="page-shell">
+      <main id="app" tabindex="-1">
         <header class="cl-hero">
           <div class="cl-hero-main">
             <h1 class="cl-hero-title">Export Grade</h1>
@@ -176,43 +176,43 @@
           <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
         </aside>
 
-        <section class="field-note" aria-labelledby="field-note-title">
-          <div>
-            <p class="section-kicker">FIELD NOTE / TETRA AIR INTERFACE</p>
-            <h2 id="field-note-title">The cipher works. The key is still reduced.</h2>
-            <p>
-              TETRA is an ETSI trunked-radio standard used in more than 100 countries by police, military, transport, industry, and critical infrastructure. TEA1 is one air-interface stream cipher: it accepts ten key bytes, but its generator receives only one four-byte register.
-            </p>
-          </div>
-          <dl class="signal-facts" aria-label="TETRA facts">
-            <div><dt>STANDARDIZED</dt><dd>1995</dd></div>
-            <div><dt>INPUT KEY</dt><dd>80 bits</dd></div>
-            <div><dt>WORKING KEY</dt><dd>32 bits</dd></div>
-          </dl>
-        </section>
-
-        <div class="lab-tabs" role="tablist" aria-label="Export Grade lab panes">
-          <button id="tab-cipher" class="lab-tab" type="button" role="tab" aria-selected="true" aria-controls="pane-cipher" tabindex="0">
-            <span>01</span> The Cipher
+        <div class="exhibit-strip" role="tablist" aria-label="Export Grade lab panes">
+          <button id="tab-cipher" class="exhibit-strip-item" type="button" role="tab" aria-selected="true" aria-controls="pane-cipher" tabindex="0">
+            <span class="exhibit-strip-num" aria-hidden="true">01</span> The Cipher
           </button>
-          <button id="tab-reduction" class="lab-tab" type="button" role="tab" aria-selected="false" aria-controls="pane-reduction" tabindex="-1">
-            <span>02</span> The Reduction
+          <button id="tab-reduction" class="exhibit-strip-item" type="button" role="tab" aria-selected="false" aria-controls="pane-reduction" tabindex="-1">
+            <span class="exhibit-strip-num" aria-hidden="true">02</span> The Reduction
           </button>
-          <button id="tab-break" class="lab-tab" type="button" role="tab" aria-selected="false" aria-controls="pane-break" tabindex="-1">
-            <span>03</span> The Break
+          <button id="tab-break" class="exhibit-strip-item" type="button" role="tab" aria-selected="false" aria-controls="pane-break" tabindex="-1">
+            <span class="exhibit-strip-num" aria-hidden="true">03</span> The Break
           </button>
-          <button id="tab-wall" class="lab-tab" type="button" role="tab" aria-selected="false" aria-controls="pane-wall" tabindex="-1">
-            <span>04</span> The Wall
+          <button id="tab-wall" class="exhibit-strip-item" type="button" role="tab" aria-selected="false" aria-controls="pane-wall" tabindex="-1">
+            <span class="exhibit-strip-num" aria-hidden="true">04</span> The Wall
           </button>
-          <button id="tab-paper" class="lab-tab" type="button" role="tab" aria-selected="false" aria-controls="pane-paper" tabindex="-1">
-            <span>05</span> Paper vs Practice
+          <button id="tab-paper" class="exhibit-strip-item" type="button" role="tab" aria-selected="false" aria-controls="pane-paper" tabindex="-1">
+            <span class="exhibit-strip-num" aria-hidden="true">05</span> Paper vs Practice
           </button>
-          <button id="tab-challenge" class="lab-tab" type="button" role="tab" aria-selected="false" aria-controls="challenge" tabindex="-1">
-            <span>06</span> Challenge
+          <button id="tab-challenge" class="exhibit-strip-item" type="button" role="tab" aria-selected="false" aria-controls="challenge" tabindex="-1">
+            <span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge
           </button>
         </div>
 
         <section id="pane-cipher" class="lab-pane" role="tabpanel" aria-labelledby="tab-cipher">
+          <section class="field-note" aria-labelledby="field-note-title">
+            <div>
+              <p class="section-kicker">FIELD NOTE / TETRA AIR INTERFACE</p>
+              <h2 id="field-note-title">The cipher works. The key is still reduced.</h2>
+              <p>
+                TETRA is an ETSI trunked-radio standard used in more than 100 countries by police, military, transport, industry, and critical infrastructure. TEA1 is one air-interface stream cipher: it accepts ten key bytes, but its generator receives only one four-byte register.
+              </p>
+            </div>
+            <dl class="signal-facts" aria-label="TETRA facts">
+              <div><dt>STANDARDIZED</dt><dd>1995</dd></div>
+              <div><dt>INPUT KEY</dt><dd>80 bits</dd></div>
+              <div><dt>WORKING KEY</dt><dd>32 bits</dd></div>
+            </dl>
+          </section>
+
           <div class="pane-heading">
             <div>
               <p class="section-kicker">PANE 01 / COMPLIANCE FIRST</p>
@@ -538,12 +538,43 @@
           <h2 id="challenge-shell-title">Challenge</h2>
           <p class="challenge-loading">The shared Python workspace loads when you open this tab.</p>
         </section>
-      </div>
-    </main>
-    <section id="lecture-reading" class="reading-section page-shell" aria-labelledby="lecture-reading-title"></section>
-    <footer class="scripture-footer page-shell">
-      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
-    </footer>
+      </main>
+
+      <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>The Cipher, The Reduction, The Break, Challenge.</strong> Carlo Meijer, Wouter Bokslag and Jos Wetzels, “All cops are broadcasting: TETRA under scrutiny,” 32nd USENIX Security Symposium, 2023, pp. 7463–7479. <a href="https://www.usenix.org/conference/usenixsecurity23/presentation/meijer" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. The Cipher: The TEA1 reverse engineering and cipher description ground the real generator used by this exhibit. The Reduction: The TEA1 analysis identifies the eighty-bit input’s reduction to a thirty-two-bit internal key register. The Break: The practical attack discussion explains how known keystream validates candidates after the effective key reduction. Challenge: The paper describes how TEA1 turns the 80-bit key into a 32-bit register. This Challenge recovers that register from known keystream; it does not recover the 80-bit key.</li>
+      <li><strong>Paper vs Practice.</strong> National Institute of Standards and Technology (US), “Advanced Encryption Standard (AES),” Federal Information Processing Standards Publication 197-upd1, 2023. <a href="https://doi.org/10.6028/NIST.FIPS.197-upd1" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.197-upd1</a>. Paper vs Practice: The standard defines the three AES key sizes and full round counts used as this comparison’s brute-force baselines.</li>
+      <li><strong>Paper vs Practice.</strong> Andrey Bogdanov, Dmitry Khovratovich and Christian Rechberger, “Biclique Cryptanalysis of the Full AES,” IACR Cryptology ePrint Archive, Report 2011/449, 2011. <a href="https://eprint.iacr.org/2011/449" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Paper vs Practice: The summary tables give the full-round single-key biclique complexities plotted in the comparison.</li>
+      <li><strong>Paper vs Practice.</strong> Andrey Bogdanov, Donghoon Chang, Mohona Ghosh and Somitra Kumar Sanadhya, “Bicliques with Minimal Data and Time Complexity for AES,” IACR Cryptology ePrint Archive, Report 2014/932, 2014. <a href="https://eprint.iacr.org/2014/932" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Paper vs Practice: The tables separate without-SIM rows from higher-memory sieve-in-the-middle variants and support the displayed qualifications.</li>
+      <li><strong>Paper vs Practice.</strong> Alex Biryukov and Dmitry Khovratovich, “Related-Key Cryptanalysis of the Full AES-192 and AES-256,” Advances in Cryptology — ASIACRYPT 2009, Lecture Notes in Computer Science, 2009, pp. 1–18. <a href="https://doi.org/10.1007/978-3-642-10366-7_1" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-10366-7_1</a>. Paper vs Practice: The attack model requires related keys and supplies the full-round AES-192 and AES-256 complexities shown here.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+
+      <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/">Corrupted Oracle</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-iron-serpent/">Iron Serpent</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-grover/">Grover</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">AES Modes</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-blind-oracle/">Blind Oracle</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+
+      <footer class="scripture-footer">
+        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+      </footer>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -197,8 +197,8 @@ export async function boot(page: Page): Promise<void> {
   await expect(page.locator('#pane-wall')).toBeHidden();
   await expect(page.locator('#pane-paper')).toBeHidden();
   await expect(page.locator('#challenge')).toBeHidden();
-  await expect(page.locator('#lecture-reading')).toBeVisible();
-  await expect(page.locator('main #lecture-reading')).toHaveCount(0);
+  await expect(page.locator('#further-reading')).toBeVisible();
+  await expect(page.locator('main #further-reading')).toHaveCount(0);
   await expect(page.locator('#kat-verdict')).toHaveAttribute('data-kat', 'pass');
   await expect(
     page.locator('#theme-toggle, #themeToggle, .theme-toggle, [data-theme-toggle]'),

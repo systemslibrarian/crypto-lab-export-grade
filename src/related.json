@@ -1,0 +1,7 @@
+[
+  {"id": "corrupted-oracle", "title": "Corrupted Oracle"},
+  {"id": "iron-serpent", "title": "Iron Serpent"},
+  {"id": "grover", "title": "Grover"},
+  {"id": "aes-modes", "title": "AES Modes"},
+  {"id": "blind-oracle", "title": "Blind Oracle"}
+]

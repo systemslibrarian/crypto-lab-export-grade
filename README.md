@@ -62,14 +62,6 @@ Vite serves the project under `/crypto-lab-export-grade/`. No backend or persist
 
 The Challenge panel downloads `export-grade-python-kit.zip`. It contains `oracle.py`, `run_game.py`, the starter, the worked solution, the byte helpers, shared fixture JSON, tests, and a README. It has no third-party Python dependencies. As on the page, `run_game.py` runs the student's program in a separate Python process that sees only `info` and `keystream`, ends the game and the batch at the first broken rule, and stops a game after 4 seconds of the program's own time. The game in `oracle.py` checks calls and answers in the same order and with the same limits as the page.
 
-## Related Demos
-
-- [Corrupted Oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/) - Dual_EC_DRBG and a different form of deliberate cryptographic weakness.
-- [Iron Serpent](https://systemslibrarian.github.io/crypto-lab-iron-serpent/) - the round-count security-margin view of Serpent and AES. Exhibit 6 links out to it rather than restating it.
-- [Grover](https://systemslibrarian.github.io/crypto-lab-grover/) - quantum search, which changes the exponent Exhibit 5 holds fixed. Exhibit 5 is classical only and does not model it.
-- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) and [Blind Oracle](https://systemslibrarian.github.io/crypto-lab-blind-oracle/) - the implementation and mode failures that break real systems whose block cipher is untouched.
-- [Crypto Lab catalog](https://crypto-lab.systemslibrarian.dev/) - the full browser-demo collection.
-
 ## Build & Verify
 
 ```bash
@@ -81,19 +73,49 @@ npm run test:a11y
 npm run test:challenge-mutations
 ```
 
-The suite contains **112 tests**: 50 Vitest unit tests, 15 standard-library Python-kit tests, and 47 Playwright browser tests (45 claims/Challenge/reading checks and two complete accessibility gates). The unit suite pins both TEA1 vectors from Midnight Blue's `tests.c`, the register-recovery contract, the shared reading data, the rate and extrapolation arithmetic, and the sourced attack table. The browser suite adds real Pyodide recovery and negative controls, lifecycle guards, timeout termination and recovery, runtime-load failure, share-size failure, legacy deep links, and the visible Further reading section. It also preserves the existing worker-ordering, KAT, reduction, collision, timing-bound, extrapolation, and attack-table checks. The accessibility gate scans reachable desktop and 380px states, including a Challenge result and error, with axe WCAG A/AA rules plus arithmetic text contrast, non-text contrast, reflow, focus, motion, and keyboard-scroller checks.
+The suite contains **113 tests**: 50 Vitest unit tests, 15 standard-library Python-kit tests, and 48 Playwright browser tests (46 claims/Challenge/reading checks and two complete accessibility gates). The unit suite pins both TEA1 vectors from Midnight Blue's `tests.c`, the register-recovery contract, the shared reading data, the rate and extrapolation arithmetic, and the sourced attack table. The browser suite adds real Pyodide recovery and negative controls, lifecycle guards, timeout termination and recovery, runtime-load failure, share-size failure, legacy deep links, the visible Further reading section, and its old address. It also preserves the existing worker-ordering, KAT, reduction, collision, timing-bound, extrapolation, and attack-table checks. The accessibility gate scans reachable desktop and 380px states, including a Challenge result and error, with axe WCAG A/AA rules plus arithmetic text contrast, non-text contrast, reflow, focus, motion, and keyboard-scroller checks.
 
-Measured unit coverage: **96.88% statements**, **95.38% branches**, **94.73% functions**, and **97.54% lines**.
+Measured unit coverage: **97.41% statements**, **94.02% branches**, **100% functions**, and **98.56% lines**.
 
 Every row in `src/data/attacks.ts` was read from the primary paper's own summary table, and the file records which table. The claims suite fails if a row loses its citation or if a plotted bar stops matching its row.
 
 ## Primary Sources
 
-- **The Cipher, The Reduction, The Break, Challenge.** Carlo Meijer, Wouter Bokslag and Jos Wetzels, “All cops are broadcasting: TETRA under scrutiny,” 32nd USENIX Security Symposium, 2023, pp. 7463–7479. [Official source (no DOI)](https://www.usenix.org/conference/usenixsecurity23/presentation/meijer). Catalog `CL21534`; metadata checked 2026-12-13.
-- **Paper vs Practice.** National Institute of Standards and Technology (US), “Advanced Encryption Standard (AES),” Federal Information Processing Standards Publication 197-upd1, 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). Catalog `CL11485`; Crossref checked 2026-12-13.
-- **Paper vs Practice.** Andrey Bogdanov, Dmitry Khovratovich and Christian Rechberger, “Biclique Cryptanalysis of the Full AES,” IACR Cryptology ePrint Archive, Report 2011/449, 2011. [Official source (no DOI)](https://eprint.iacr.org/2011/449). Catalog `CL232`; metadata checked 2026-12-13.
-- **Paper vs Practice.** Andrey Bogdanov, Donghoon Chang, Mohona Ghosh and Somitra Kumar Sanadhya, “Bicliques with Minimal Data and Time Complexity for AES,” IACR Cryptology ePrint Archive, Report 2014/932, 2014. [Official source (no DOI)](https://eprint.iacr.org/2014/932). Catalog `EP2014-0932`; metadata checked 2026-12-13.
-- **Paper vs Practice.** Alex Biryukov and Dmitry Khovratovich, “Related-Key Cryptanalysis of the Full AES-192 and AES-256,” Advances in Cryptology — ASIACRYPT 2009, Lecture Notes in Computer Science, 2009, pp. 1–18. [doi:10.1007/978-3-642-10366-7_1](https://doi.org/10.1007/978-3-642-10366-7_1). Catalog `EP2009-0317`; Crossref checked 2026-12-13.
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **The Cipher, The Reduction, The Break, Challenge.** Carlo Meijer, Wouter Bokslag and Jos Wetzels, “All cops are broadcasting: TETRA under scrutiny,” 32nd USENIX Security Symposium, 2023, pp. 7463–7479. [Official source (no DOI)](https://www.usenix.org/conference/usenixsecurity23/presentation/meijer). The Cipher: The TEA1 reverse engineering and cipher description ground the real generator used by this exhibit. The Reduction: The TEA1 analysis identifies the eighty-bit input’s reduction to a thirty-two-bit internal key register. The Break: The practical attack discussion explains how known keystream validates candidates after the effective key reduction. Challenge: The paper describes how TEA1 turns the 80-bit key into a 32-bit register. This Challenge recovers that register from known keystream; it does not recover the 80-bit key.
+- **Paper vs Practice.** National Institute of Standards and Technology (US), “Advanced Encryption Standard (AES),” Federal Information Processing Standards Publication 197-upd1, 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). Paper vs Practice: The standard defines the three AES key sizes and full round counts used as this comparison’s brute-force baselines.
+- **Paper vs Practice.** Andrey Bogdanov, Dmitry Khovratovich and Christian Rechberger, “Biclique Cryptanalysis of the Full AES,” IACR Cryptology ePrint Archive, Report 2011/449, 2011. [Official source (no DOI)](https://eprint.iacr.org/2011/449). Paper vs Practice: The summary tables give the full-round single-key biclique complexities plotted in the comparison.
+- **Paper vs Practice.** Andrey Bogdanov, Donghoon Chang, Mohona Ghosh and Somitra Kumar Sanadhya, “Bicliques with Minimal Data and Time Complexity for AES,” IACR Cryptology ePrint Archive, Report 2014/932, 2014. [Official source (no DOI)](https://eprint.iacr.org/2014/932). Paper vs Practice: The tables separate without-SIM rows from higher-memory sieve-in-the-middle variants and support the displayed qualifications.
+- **Paper vs Practice.** Alex Biryukov and Dmitry Khovratovich, “Related-Key Cryptanalysis of the Full AES-192 and AES-256,” Advances in Cryptology — ASIACRYPT 2009, Lecture Notes in Computer Science, 2009, pp. 1–18. [doi:10.1007/978-3-642-10366-7_1](https://doi.org/10.1007/978-3-642-10366-7_1). Paper vs Practice: The attack model requires related keys and supplies the full-round AES-192 and AES-256 complexities shown here.
+
+<!-- END GENERATED FURTHER READING -->
+
+The list lives in `src/reading.json` and is written here and into the page by `npm run reading:write`; `npm run build` first runs `npm run reading:check`. `docs/doi-verification.json` holds one bibliographic record per DOI.
+
+## Related Demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Corrupted Oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/)
+- [Iron Serpent](https://systemslibrarian.github.io/crypto-lab-iron-serpent/)
+- [Grover](https://systemslibrarian.github.io/crypto-lab-grover/)
+- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
+- [Blind Oracle](https://systemslibrarian.github.io/crypto-lab-blind-oracle/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+### How the related labs connect to this one
+
+- [Corrupted Oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/) - Dual_EC_DRBG and a different form of deliberate cryptographic weakness.
+- [Iron Serpent](https://systemslibrarian.github.io/crypto-lab-iron-serpent/) - the round-count security-margin view of Serpent and AES. Exhibit 6 links out to it rather than restating it.
+- [Grover](https://systemslibrarian.github.io/crypto-lab-grover/) - quantum search, which changes the exponent Exhibit 5 holds fixed. Exhibit 5 is classical only and does not model it.
+- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) and [Blind Oracle](https://systemslibrarian.github.io/crypto-lab-blind-oracle/) - the implementation and mode failures that break real systems whose block cipher is untouched.
+- [Crypto Lab catalog](https://crypto-lab.systemslibrarian.dev/) - the full browser-demo collection.
+
+## License
 
 The TEA1-derived files retain Midnight Blue's copyright and Apache-2.0 notice. See [NOTICE](NOTICE) and [THIRD_PARTY_LICENSES/Apache-2.0.txt](THIRD_PARTY_LICENSES/Apache-2.0.txt). The rest of the lab is MIT licensed.
 
