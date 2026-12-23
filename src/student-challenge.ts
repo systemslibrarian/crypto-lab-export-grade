@@ -40,7 +40,7 @@ const exercise: StudentExercise<Uint8Array> = {
   metric: {
     kind: 'recovery',
     explanation:
-      `Success rate: the share of fresh games in which your program returned the exact register and had asked keystream() for all ${CHALLENGE_KNOWN_BYTES} bytes of that register. A program that tests one random register in the window wins with probability 1/${CHALLENGE_WINDOW_SIZE}. A program that tests every register in the window should win every game.`,
+      `Success rate: the share of fresh games in which your program returned the exact register and had asked keystream() for all ${CHALLENGE_KNOWN_BYTES} bytes of that register. A program that tests one random register in the window wins with probability 1/${CHALLENGE_WINDOW_SIZE}.`,
   },
   card: withReading('challenge', {
     construction:
@@ -50,7 +50,7 @@ const exercise: StudentExercise<Uint8Array> = {
     budget:
       `${CHALLENGE_QUERY_BUDGET} keystream calls and 2 info calls in one game. One keystream call takes one register inside the window and a count from 1 to ${CHALLENGE_KNOWN_BYTES}.`,
     predict:
-      'In how many of 10 games does a program win that tests every register in the window? And a program that tests one random register?',
+      'In how many of 10 games does a program win that tests every register in the window? And a program that tests only the first 128 registers?',
   }),
   starter: 'async function attack(_oracle) { return new Uint8Array(4); }',
   python: {
@@ -90,10 +90,10 @@ export function mountExportGradeChallenge(panel: HTMLElement): StudentWorkspace 
     classroom: {
       title: 'A classroom experiment',
       steps: [
-        'Predict: what share of games does a program win that tests one random register in the window?',
+        'Predict: what share of games does a program win that tests every register in the window? And a program that tests only the first 128 registers?',
         'Run the starter and read what info() gives: the frame, the window and the known bytes.',
         `Write the search: test the registers in the window and return the one that matches, as ${CHALLENGE_REGISTER_BYTES} bytes, most significant byte first.`,
-        'Run 20 games and compare the success rate with your prediction.',
+        'Run 20 games with each of the two programs and compare the success rates with your predictions.',
         `Discuss: a real attack must search all 2^32 registers, not a window of ${CHALLENGE_WINDOW_SIZE}. Why does the 80-bit key not give 80-bit security here?`,
       ],
       handIn:

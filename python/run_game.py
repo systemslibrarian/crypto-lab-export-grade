@@ -28,6 +28,7 @@ HERE = Path(__file__).resolve().parent
 TIME_LIMIT = 4.0          # seconds of your program's time per game, as on the page
 START_LIMIT = 60.0        # seconds for the separate Python process to start
 MAX_TRIALS = 1_000
+ENDED = "Your program ended its Python process. Return four bytes instead."
 METHODS = ("info", "keystream")
 ENTRY_POINTS = ("adversary", "forge", "recover", "predict", "build_input", "attack")
 
@@ -272,7 +273,7 @@ class Runner:
             raise GameStopped(late) from None
         if line is None:
             self.close()
-            raise GameStopped("Your program ended its Python process. Return four bytes instead.")
+            raise GameStopped(ENDED)
         try:
             message = json.loads(line)
         except ValueError:
@@ -284,8 +285,12 @@ class Runner:
         return message
 
     def _send(self, message):
-        self.process.stdin.write(json.dumps(message) + "\n")
-        self.process.stdin.flush()
+        try:
+            self.process.stdin.write(json.dumps(message) + "\n")
+            self.process.stdin.flush()
+        except OSError:  # the program ended its process between two messages
+            self.close()
+            raise GameStopped(ENDED) from None
 
     def play(self, game):
         """Run the program once against `game` and return the game's Outcome."""

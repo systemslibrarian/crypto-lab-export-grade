@@ -290,6 +290,14 @@ class RegisterRecoveryTests(unittest.TestCase):
         self.assertIn("game 1 stopped: oracle.keystream: register is outside", result.stdout)
         self.assertNotIn("wins", result.stdout)
 
+    def test_runner_reports_a_process_that_ended_between_two_games(self):
+        with run_game.Runner("def recover(oracle) -> bytes:\n    return bytes(4)\n") as runner:
+            self.assertFalse(runner.play(self.oracle()).won)
+            runner.process.kill()
+            runner.process.wait()
+            with self.assertRaisesRegex(run_game.GameStopped, "ended its Python process"):
+                runner.play(self.oracle())
+
     def test_runner_time_limit_stops_a_slow_program(self):
         stopped = []
 

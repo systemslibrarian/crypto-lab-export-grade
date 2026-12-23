@@ -71,6 +71,9 @@ test.describe('Python TEA1 register-recovery Challenge', () => {
     await expect(reference).toContainText("return r.to_bytes(4, 'big')");
     await expect(reference).not.toContainText('oracle.encrypt');
     await expect(reference).not.toContainText('return m, t');
+    // The page asks for a prediction before the first run, so nothing outside the closed solution answers it.
+    await expect(page.locator('.student-card-facts')).toContainText('only the first 128 registers?');
+    await expect(page.locator('#student-stat-explanation')).not.toContainText('every game');
     expect(pyodideRequests).toEqual([]);
   });
 
