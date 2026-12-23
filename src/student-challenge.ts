@@ -12,6 +12,7 @@ import {
   CHALLENGE_QUERY_BUDGET,
   CHALLENGE_REGISTER_BYTES,
   CHALLENGE_WINDOW_SIZE,
+  CHALLENGE_WITHHELD_BYTES,
   createRegisterRecoveryChallenge,
 } from './challenge/register-recovery';
 import { withReading } from './reading';
@@ -19,28 +20,37 @@ import { withReading } from './reading';
 export const PYTHON_STARTER = starter;
 export const PYTHON_WINDOW_SEARCH = solution;
 
+/** This game's calls and answer, in place of the shared reference's encrypt and forge examples. */
+export const QUICK_REFERENCE_CALLS =
+  'Synchronous functions receive the actual answer: <code>public = oracle.info()</code> and '
+  + `<code>stream = oracle.keystream({"register": r, "count": ${CHALLENGE_KNOWN_BYTES}})</code>. `
+  + 'An <code>async def recover</code> program must await every oracle call.';
+export const QUICK_REFERENCE_RETURN =
+  `Return shape: ${CHALLENGE_REGISTER_BYTES} bytes, most significant byte first, for example `
+  + `<code>return r.to_bytes(${CHALLENGE_REGISTER_BYTES}, 'big')</code>.`;
+
 const exercise: StudentExercise<Uint8Array> = {
   id: 'export-grade-register-recovery',
   label: 'Recover the TEA1 working register',
   description:
-    'Search the declared candidate window, match the known keystream, and return the unique four-byte TEA1 working register.',
-  inputHint: 'Return exactly four bytes in big-endian order: most significant register byte first.',
+    `Test the registers in the given window, find the one whose keystream matches the ${CHALLENGE_KNOWN_BYTES} known bytes, and return it as ${CHALLENGE_REGISTER_BYTES} bytes.`,
+  inputHint: `Return exactly ${CHALLENGE_REGISTER_BYTES} bytes, most significant byte first (big-endian), for example register.to_bytes(${CHALLENGE_REGISTER_BYTES}, "big").`,
   apiHint:
-    'def recover(oracle) calls info() for the public frame, window and target; keystream({"register": int, "count": int}) tests a candidate.',
+    `oracle.info() gives the frame, the window and the ${CHALLENGE_KNOWN_BYTES} known bytes; oracle.keystream({"register": r, "count": n}) returns the first n keystream bytes of register r.`,
   metric: {
     kind: 'recovery',
     explanation:
-      `Recovery success is the fraction of fresh ${CHALLENGE_WINDOW_SIZE}-candidate windows for which the exact four-byte register is returned after its complete known stream is queried. A blind candidate succeeds with probability 1/${CHALLENGE_WINDOW_SIZE}; exhaustive search should recover every declared trial.`,
+      `Success rate: the share of fresh games in which your program returned the exact register and had asked keystream() for all ${CHALLENGE_KNOWN_BYTES} bytes of that register. A program that tests one random register in the window wins with probability 1/${CHALLENGE_WINDOW_SIZE}. A program that tests every register in the window should win every game.`,
   },
   card: withReading('challenge', {
     construction:
-      'TEA1 accepts an eighty-bit key, but its generator runs from the four-byte register produced by the published key-loading step.',
+      `TEA1 takes an 80-bit key, but its key-loading step turns the key into one ${CHALLENGE_REGISTER_BYTES}-byte (32-bit) register. The keystream depends only on that register and the public frame number.`,
     game:
-      'A fresh frame and register are sampled. The oracle gives the containing window and known keystream; return the unique matching register in big-endian bytes.',
+      `Each game picks a fresh random frame and register. info() gives the frame, a window of ${CHALLENGE_WINDOW_SIZE} registers that holds the hidden one, and the first ${CHALLENGE_KNOWN_BYTES} keystream bytes. Return the hidden register as ${CHALLENGE_REGISTER_BYTES} bytes, most significant byte first.`,
     budget:
-      `${CHALLENGE_QUERY_BUDGET} counted keystream calls and two public info calls. A keystream call takes one register inside the declared window and from one through ${CHALLENGE_KNOWN_BYTES} output bytes.`,
+      `${CHALLENGE_QUERY_BUDGET} keystream calls and 2 info calls in one game. One keystream call takes one register inside the window and a count from 1 to ${CHALLENGE_KNOWN_BYTES}.`,
     predict:
-      `The reference search predicts exact recovery on every trial. Blind selection has probability 1/${CHALLENGE_WINDOW_SIZE}; the checker also compares withheld bytes.`,
+      'In how many of 10 games does a program win that tests every register in the window? And a program that tests one random register?',
   }),
   starter: 'async function attack(_oracle) { return new Uint8Array(4); }',
   python: {
@@ -50,10 +60,10 @@ const exercise: StudentExercise<Uint8Array> = {
   worked: {
     source: 'async function attack(_oracle) { return new Uint8Array(4); }',
     pythonSource: solution,
-    title: 'Search the declared register window',
-    prediction: 'Exactly one candidate reproduces the eight public bytes; the returned register then reproduces the withheld bytes.',
+    title: 'Test every register in the window',
+    prediction: `Exactly one register in the window gives the ${CHALLENGE_KNOWN_BYTES} known bytes, so this program wins every game.`,
     explanation:
-      'The solution enumerates only the declared teaching window and asks the authoritative TEA1 oracle for each candidate’s stream. It recovers the generator’s reduced working register, not the original eighty-bit input key and not a production TETRA secret.',
+      `The program asks the oracle for the ${CHALLENGE_KNOWN_BYTES}-byte keystream of each of the ${CHALLENGE_WINDOW_SIZE} registers in the window and returns the one that matches the known bytes. A wrong register matches only by chance, about 1 time in 2^64. On real traffic the same search must cover all 2^32 registers; the tab The Wall uses your own measured speed to estimate how long that takes. A cipher that kept all 80 key bits would need up to 2^80 tries. The result is the 32-bit working register, not the original 80-bit key and not a secret of any real radio.`,
   },
   createGame: () => createRegisterRecoveryChallenge(),
 };
@@ -67,26 +77,27 @@ export function mountExportGradeChallenge(panel: HTMLElement): StudentWorkspace 
     level: 'Intermediate',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
-    goal: 'Recover TEA1’s four-byte working register from a bounded known-keystream search.',
+    goal: 'Find TEA1’s hidden 4-byte working register by testing the registers in a small window against known keystream.',
     intro:
-      'The cipher accepts a longer input key than the generator actually retains. Your program searches the declared working-register window and measures whether it finds the exact hidden value. The experiment demonstrates the cost of the reduction without treating the original key or a deployed radio as recovered.',
+      `TEA1 takes an 80-bit key, but its keystream depends only on a 32-bit register made from that key. So an attacker who knows some keystream has to search only 2^32 registers, not 2^80 keys. In this Challenge the search is cut down to a window of ${CHALLENGE_WINDOW_SIZE} registers, so that it fits in the browser. Your program finds the one register that gives the known keystream.`,
     rules:
-      `Each trial samples a fresh frame and uniformly positioned register inside a ${CHALLENGE_WINDOW_SIZE}-candidate window. info() exposes the public frame, window start and size, eight known keystream bytes, return width and query budget. keystream({ register, count }) accepts a candidate inside that window and a count from one through eight. A win requires the exact four-byte big-endian register, a transcript query that reproduced all eight known bytes, and a match on two withheld upstream-KAT bytes. Invalid calls, malformed returns, exceptions and timeouts fail closed.`,
+      `Each game picks a fresh random frame number and a fresh random register. The register is one of the ${CHALLENGE_WINDOW_SIZE} registers in a window. info() gives the frame number, the window start and size, the first ${CHALLENGE_KNOWN_BYTES} keystream bytes (target_stream), the answer length and the call budget; you may call it at most 2 times. keystream({"register": r, "count": n}) returns the first n keystream bytes of register r, for r inside the window and n from 1 to ${CHALLENGE_KNOWN_BYTES}; you may call it at most ${CHALLENGE_QUERY_BUDGET} times. You win when you return the exact register as ${CHALLENGE_REGISTER_BYTES} bytes, most significant byte first, and your program asked keystream() for all ${CHALLENGE_KNOWN_BYTES} bytes of that register. The game also checks the next ${CHALLENGE_WITHHELD_BYTES} keystream bytes of your register, which you never see; with the exact register they always match. A call outside these rules, a return value that is not ${CHALLENGE_REGISTER_BYTES} bytes, an exception or a time-out (4 seconds) ends the game as an error, never as a win.`,
     runtimeHint:
-      'Every trial receives a fresh Python namespace, frame and register. Python runs in an isolated worker with an external deadline; a timeout terminates it and a later Run starts clean.',
+      'Every game starts your program again, with a fresh frame and register. Python runs in a separate worker. If one game takes longer than 4 seconds, the worker is stopped, and the next run starts a new one.',
     traceHint:
-      'The transcript contains only public trial data and the candidate streams your program requested. It never prints the hidden register unless your program returns it.',
+      'The transcript lists every call of the last game: what your program sent and what came back. The hidden register appears there only if your program sent it in a keystream() call.',
     languages: ['python'],
     classroom: {
       title: 'A classroom experiment',
       steps: [
-        'Predict the blind one-in-window baseline.',
-        'Read the public frame, candidate window and known stream.',
-        'Search candidates and return the unique match as four big-endian bytes.',
-        'Keep the conclusion scoped to the reduced register and bounded teaching window.',
+        'Predict: what share of games does a program win that tests one random register in the window?',
+        'Run the starter and read what info() gives: the frame, the window and the known bytes.',
+        `Write the search: test the registers in the window and return the one that matches, as ${CHALLENGE_REGISTER_BYTES} bytes, most significant byte first.`,
+        'Run 20 games and compare the success rate with your prediction.',
+        `Discuss: a real attack must search all 2^32 registers, not a window of ${CHALLENGE_WINDOW_SIZE}. Why does the 80-bit key not give 80-bit security here?`,
       ],
       handIn:
-        'Submit your Python program, completed run identifier, successes and Wilson interval, plus one sentence distinguishing the working register from the original input key.',
+        'Hand in your Python program and the exported experiment JSON of one complete batch, with one sentence on the difference between the 32-bit working register and the 80-bit key.',
     },
     defaultTrials: 10,
     maxTrials: 20,
@@ -95,5 +106,12 @@ export function mountExportGradeChallenge(panel: HTMLElement): StudentWorkspace 
       label: 'Download the Python kit',
     },
     exportFilename: 'export-grade-register-recovery.json',
+    onMount: (mounted) => {
+      for (const item of mounted.querySelectorAll('#student-python-reference li')) {
+        const text = item.textContent ?? '';
+        if (text.includes('oracle.encrypt(m)')) item.innerHTML = QUICK_REFERENCE_CALLS;
+        else if (text.startsWith('Return shapes:')) item.innerHTML = QUICK_REFERENCE_RETURN;
+      }
+    },
   });
 }

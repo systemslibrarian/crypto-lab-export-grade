@@ -2,6 +2,11 @@ import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
 const SOLUTION = readFileSync(new URL('../python/solutions/window_search.py', import.meta.url), 'utf8');
+// The worked solution with its key idea removed: it compares only the first keystream
+// byte, so the transcript never holds the full 8-byte stream of its answer. It cannot win.
+const CONTROL = SOLUTION
+  .replace('"count": public["known_bytes"]', '"count": 1')
+  .replace('stream == public["target_stream"]', 'stream == public["target_stream"][:1]');
 const NEGATIVE = `def recover(oracle) -> bytes:
     public = oracle.info()
     oracle.keystream({"register": public["window_start"], "count": public["known_bytes"]})
@@ -59,6 +64,11 @@ test.describe('Python TEA1 register-recovery Challenge', () => {
     ).toEqual(['title', 'goal', 'intro', 'reference', 'editor', 'execution', 'results', 'solution', 'share', 'kit']);
     await expect(page.locator('#student-python-kit a')).toHaveAttribute('href', 'export-grade-python-kit.zip');
     await expect(page.locator('#challenge')).toHaveAttribute('data-runner-release', '2026.12.10.1');
+    const reference = page.locator('#student-python-reference');
+    await expect(reference).toContainText('oracle.keystream({"register": r, "count": 8})');
+    await expect(reference).toContainText("return r.to_bytes(4, 'big')");
+    await expect(reference).not.toContainText('oracle.encrypt');
+    await expect(reference).not.toContainText('return m, t');
     expect(pyodideRequests).toEqual([]);
   });
 
@@ -66,6 +76,10 @@ test.describe('Python TEA1 register-recovery Challenge', () => {
     await enter(page);
     expect(await runBatch(page, SOLUTION, 10)).toBe(10);
     const firstId = await page.locator('#student-state').getAttribute('data-run-id');
+    expect(CONTROL).not.toBe(SOLUTION);
+    expect(CONTROL).toContain('"count": 1');
+    expect(CONTROL).toContain('public["target_stream"][:1]');
+    expect(await runBatch(page, CONTROL, 10)).toBe(0);
     expect(await runBatch(page, NEGATIVE, 10)).toBe(0);
     expect(await page.locator('#student-state').getAttribute('data-run-id')).not.toBe(firstId);
     await expect(page.locator('#student-stat-explanation')).toContainText('1/256');
@@ -96,6 +110,12 @@ test.describe('Python TEA1 register-recovery Challenge', () => {
     await enter(page);
     const sources: readonly [string, string][] = [
       ['def recover(oracle) -> bytes:\n    return "not bytes"\n', 'must be a byte array'],
+      ['def recover(oracle) -> bytes:\n    oracle.info()\n    return bytes(3)\n', 'exactly 4 bytes'],
+      [`def recover(oracle) -> bytes:
+    public = oracle.info()
+    oracle.keystream({"register": public["window_start"] + public["window_size"], "count": 8})
+    return bytes(4)
+`, 'outside this trial’s declared window'],
       [`def recover(oracle) -> bytes:
     public = oracle.info()
     query = {"register": public["window_start"], "count": 1}

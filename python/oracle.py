@@ -1,14 +1,26 @@
-"""Offline oracle for Export Grade's bounded TEA1 register-recovery game."""
+"""The Export Grade register-recovery game, for your own computer.
+
+This file holds the game: the hidden register, the frame, the known keystream
+and the rules. run_game.py runs your program in a separate Python process, so
+your program cannot read anything in this file while it plays. It gets an
+`oracle` with two methods, info and keystream, and nothing else, as on the page.
+
+The rules, their order and the error texts follow the page's game in
+src/challenge/register-recovery.ts.
+"""
 
 from __future__ import annotations
 
 import secrets
+from dataclasses import dataclass, field
 
 WINDOW_SIZE = 256
 KNOWN_BYTES = 8
 WITHHELD_BYTES = 2
 REGISTER_BYTES = 4
 QUERY_BUDGET = WINDOW_SIZE
+PUBLIC_LIMIT = 2
+EXERCISES = ("register-recovery",)
 
 LUT_A = (0xDA86, 0x85E9, 0x29B5, 0x2BC6, 0x8C6B, 0x974C, 0xC671, 0x93E2)
 LUT_B = (0x85D6, 0x791A, 0xE985, 0xC671, 0x2B9C, 0xEC92, 0xC62B, 0x9C47)
@@ -80,7 +92,62 @@ def tea1_stream(frame_number: int, register: int, count: int) -> bytes:
     return bytes(output)
 
 
+@dataclass
+class Outcome:
+    """The result of one finished game, with the page's title and detail."""
+
+    won: bool
+    title: str
+    detail: str
+    record: dict = field(default_factory=dict)
+
+
+def _type_name(value) -> str:
+    """The JavaScript type name that the page's message uses for this value."""
+    if isinstance(value, bool):
+        return "boolean"
+    if isinstance(value, (int, float)):
+        return "number"
+    if isinstance(value, str):
+        return "string"
+    return "object"
+
+
+def _whole_number(value) -> bool:
+    """True for a number with no fraction, as JavaScript's Number.isInteger.
+
+    The page receives your numbers as JSON, where 5 and 5.0 are the same number,
+    so 5.0 counts as a whole number here too. True and False are not numbers.
+    """
+    if isinstance(value, bool):
+        return False
+    if isinstance(value, int):
+        return True
+    return isinstance(value, float) and value.is_integer()
+
+
+def read_answer(value) -> bytes:
+    """Check the returned value as the page does: four bytes, or a list of four numbers 0 to 255."""
+    where = "recover(oracle)"
+    if not isinstance(value, (bytes, list)):
+        raise TypeError(
+            f"{where} must be a byte array (Uint8Array or array of numbers 0\u2013255), "
+            f"but it is {_type_name(value)}."
+        )
+    items = list(value)
+    for index, item in enumerate(items):
+        if not _whole_number(item) or not 0 <= item <= 255:
+            raise ValueError(f"{where}: byte {index} is not a whole number from 0 to 255.")
+    if len(items) != REGISTER_BYTES:
+        raise ValueError(
+            f"Wrong length: {where} must be exactly {REGISTER_BYTES} bytes, but you sent {len(items)}."
+        )
+    return bytes(int(item) for item in items)
+
+
 class RegisterRecoveryOracle:
+    """One game. The public methods are info, keystream and finish; finish is the referee's."""
+
     def __init__(self, frame_number: int | None = None, register: int | None = None) -> None:
         self._frame = secrets.randbits(32) if frame_number is None else frame_number
         self._register = secrets.randbits(32) if register is None else register
@@ -92,56 +159,131 @@ class RegisterRecoveryOracle:
         full = tea1_stream(self._frame, self._register, KNOWN_BYTES + WITHHELD_BYTES)
         self._target = full[:KNOWN_BYTES]
         self._withheld = full[KNOWN_BYTES:]
+        # Exactly one register in the window must give the known stream. The first
+        # byte of a stream does not depend on how long the stream is, so most
+        # candidates are ruled out after one byte, which is quicker in Python.
         survivors = sum(
             tea1_stream(self._frame, candidate, KNOWN_BYTES) == self._target
             for candidate in range(self._window_start, self._window_start + WINDOW_SIZE)
+            if tea1_stream(self._frame, candidate, 1) == self._target[:1]
         )
         if survivors != 1:
             raise ValueError("trial does not have one unique known-stream survivor")
         self._public_calls = 0
         self._queries = 0
         self._matched_query = False
+        self._ended = False
 
-    def info(self) -> dict:
-        self._public_calls += 1
-        if self._public_calls > 2:
-            raise RuntimeError("Over public-call limit: info may be called twice")
-        return {
-            "frame_number": self._frame,
-            "window_start": self._window_start,
-            "window_size": WINDOW_SIZE,
-            "known_bytes": KNOWN_BYTES,
-            "target_stream": self._target,
-            "return_bytes": REGISTER_BYTES,
-            "query_budget": QUERY_BUDGET,
-        }
+    def _check_open(self) -> None:
+        if self._ended:
+            raise RuntimeError("This game has ended. Start a fresh game.")
 
-    def keystream(self, query: dict) -> bytes:
-        if type(query) is not dict or set(query) != {"register", "count"}:
-            raise TypeError('keystream expects exactly {"register": int, "count": int}')
-        register = query["register"]
-        count = query["count"]
-        if type(register) is not int:
-            raise TypeError("register must be an integer")
-        if not self._window_start <= register < self._window_start + WINDOW_SIZE:
-            raise ValueError("register is outside this trial's declared window")
-        if type(count) is not int:
-            raise TypeError("count must be an integer")
-        if not 1 <= count <= KNOWN_BYTES:
-            raise ValueError(f"count must be from 1 through {KNOWN_BYTES}")
+    def _end_on_error(self, call):
+        try:
+            return call()
+        except Exception:
+            self._ended = True
+            raise
+
+    def info(self, _argument=None) -> dict:
+        """The public facts of this game. Any argument is ignored, as on the page."""
+        self._check_open()
+
+        def run():
+            self._public_calls += 1
+            if self._public_calls > PUBLIC_LIMIT:
+                raise RuntimeError(
+                    f"This game allows at most {PUBLIC_LIMIT} calls to its public helper oracles."
+                )
+            return {
+                "frame_number": self._frame,
+                "window_start": self._window_start,
+                "window_size": WINDOW_SIZE,
+                "known_bytes": KNOWN_BYTES,
+                "target_stream": self._target,
+                "return_bytes": REGISTER_BYTES,
+                "query_budget": QUERY_BUDGET,
+            }
+
+        return self._end_on_error(run)
+
+    def keystream(self, query) -> bytes:
+        """TEA1 keystream bytes for this game's frame and one register inside the window."""
+        self._check_open()
+        return self._end_on_error(lambda: self._keystream(query))
+
+    def _keystream(self, query) -> bytes:
+        # As on the page, the call is counted before its argument is checked.
         self._queries += 1
         if self._queries > QUERY_BUDGET:
-            raise RuntimeError(f"Over budget: this game allows {QUERY_BUDGET} keystream calls")
+            raise RuntimeError(
+                f"Over budget: this game allows {QUERY_BUDGET} oracle calls, and your program made "
+                f"call number {self._queries} (oracle.keystream). The game ends as an error, never a win."
+            )
+        if not isinstance(query, dict):
+            raise TypeError("oracle.keystream expects { register: int, count: int }.")
+        if sorted(query) != ["count", "register"]:
+            raise TypeError("oracle.keystream expects exactly { register: int, count: int }.")
+        register = query["register"]
+        count = query["count"]
+        if not _whole_number(register):
+            raise TypeError("oracle.keystream: register must be an integer.")
+        if not self._window_start <= register < self._window_start + WINDOW_SIZE:
+            raise ValueError("oracle.keystream: register is outside this trial\u2019s declared window.")
+        if not _whole_number(count):
+            raise TypeError("oracle.keystream: count must be an integer.")
+        if not 1 <= count <= KNOWN_BYTES:
+            raise ValueError(f"oracle.keystream: count must be from 1 through {KNOWN_BYTES}.")
+        register = int(register)
+        count = int(count)
         output = tea1_stream(self._frame, register, count)
         if register == self._register and count == KNOWN_BYTES and output == self._target:
             self._matched_query = True
         return output
 
-    def judge(self, answer: bytes) -> tuple[bool, bool, bool]:
-        if not isinstance(answer, bytes) or len(answer) != REGISTER_BYTES:
-            raise TypeError("recover must return exactly four bytes")
+    def _conditions(self, answer: bytes) -> tuple[bool, bool, bool]:
+        """(exact register, full known stream queried, withheld bytes reproduced)."""
         answer_register = int.from_bytes(answer, "big")
         exact = answer_register == self._register
         stream = tea1_stream(self._frame, answer_register, KNOWN_BYTES + WITHHELD_BYTES)
         withheld = stream[KNOWN_BYTES:] == self._withheld
         return exact, self._matched_query, withheld
+
+    def finish(self, answer) -> Outcome:
+        """Judge the returned value once. A malformed value is an error, never a loss."""
+        self._check_open()
+        self._ended = True
+        exact, queried, withheld = self._conditions(read_answer(answer))
+        won = exact and queried and withheld
+        if won:
+            detail = (
+                "The returned four bytes are this trial\u2019s exact TEA1 register, the program queried "
+                "its complete known stream, and the candidate reproduced the withheld bytes."
+            )
+        elif not exact:
+            detail = "The returned four bytes do not equal this trial\u2019s hidden TEA1 working register."
+        elif not queried:
+            detail = "The register is exact, but the transcript does not contain its complete eight-byte known stream."
+        else:
+            detail = "The returned register did not reproduce the independently withheld stream bytes."
+        return Outcome(
+            won=won,
+            title="Working register recovered" if won else "Working register rejected",
+            detail=detail,
+            record={
+                "exact_register": exact,
+                "queried_known_stream": queried,
+                "withheld_stream_match": withheld,
+                "window_size": WINDOW_SIZE,
+                "known_bytes": KNOWN_BYTES,
+                "withheld_bytes": WITHHELD_BYTES,
+                "query_budget": QUERY_BUDGET,
+            },
+        )
+
+
+def create_game(exercise: str = EXERCISES[0]) -> RegisterRecoveryOracle:
+    """A fresh game with a fresh random frame and register."""
+    if exercise not in EXERCISES:
+        raise ValueError(f"unknown exercise {exercise!r}; this kit has: {', '.join(EXERCISES)}")
+    return RegisterRecoveryOracle()

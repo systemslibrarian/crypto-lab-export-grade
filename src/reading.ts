@@ -62,7 +62,7 @@ export const READING_DATA = {
       { paper: 'related', why: 'The attack model requires related keys and supplies the full-round AES-192 and AES-256 complexities shown here.' },
     ],
     challenge: [
-      { paper: 'tetra', why: 'The key-register reduction motivates recovering the working register from known keystream rather than pretending to recover the original eighty-bit key.' },
+      { paper: 'tetra', why: 'The paper describes how TEA1 turns the 80-bit key into a 32-bit register. This Challenge recovers that register from known keystream; it does not recover the 80-bit key.' },
     ],
   },
   labels: {

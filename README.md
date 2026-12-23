@@ -14,7 +14,7 @@ The cryptography and search are real. For tractability, the page selects the $2^
 4. **The Record** - compare TCCA's Wassenaar export-compliance explanation with Midnight Blue's intentional-weakness characterization, then follow the 2023 and 2025 disclosure record.
 5. **The Wall** - read the candidates-per-second your own Exhibit 3 run measured, with the division visible, and extrapolate that one rate to $2^{32}$, $2^{40}$, $2^{56}$, $2^{80}$, $2^{128}$, and $2^{256}$ on a log2 scale. A scale-up control carries three editable multipliers, each labeled as your assumption rather than a fact, and the chart marks the keyspace your own machine clears in one second and in one year. Nothing renders until you have run Exhibit 3.
 6. **Paper vs Practice** - thirteen published key-recovery attacks on *full-round* AES, each figure read from the cited paper's own summary table, plotted as log2 time against the $2^{128}$, $2^{192}$, and $2^{256}$ brute-force lines with data and memory beside it. The biclique results sit a couple of bits under the line; the related-key results sit far below it and require access under specially related keys, beyond ordinary single-key access. The six 2014 rows use the paper's without-SIM columns; its higher-memory sieve-in-the-middle variants are disclosed separately.
-7. **Challenge** - write Python that searches a fresh 256-candidate TEA1 register window, return the unique four-byte register in big-endian order, and measure recovery success. A win also requires a matching full-length oracle query and reproduction of two withheld upstream-KAT bytes.
+7. **Challenge** - write Python that searches a fresh 256-candidate TEA1 register window, return the unique four-byte register in big-endian order, and measure recovery success. A win requires the exact register and a `keystream` call that asked for all eight known bytes of that register. The game also checks the next two keystream bytes, which the program never sees; with the exact register they always match.
 
 ## When to Use It
 
@@ -60,7 +60,7 @@ Vite serves the project under `/crypto-lab-export-grade/`. No backend or persist
 
 ## Python Kit
 
-The Challenge panel downloads `export-grade-python-kit.zip`. It contains `oracle.py`, `run_game.py`, starters, the worked solution, shared fixture JSON, tests, and a README. It has no third-party Python dependencies and mirrors the browser's frame, window, query-budget, big-endian return, and withheld-stream checks.
+The Challenge panel downloads `export-grade-python-kit.zip`. It contains `oracle.py`, `run_game.py`, the starter, the worked solution, the byte helpers, shared fixture JSON, tests, and a README. It has no third-party Python dependencies. As on the page, `run_game.py` runs the student's program in a separate Python process that sees only `info` and `keystream`, ends the game and the batch at the first broken rule, and stops a game after 4 seconds of the program's own time. The game in `oracle.py` checks calls and answers in the same order and with the same limits as the page.
 
 ## Related Demos
 
@@ -81,9 +81,9 @@ npm run test:a11y
 npm run test:challenge-mutations
 ```
 
-The suite contains **98 tests**: 46 Vitest unit tests, five standard-library Python-kit tests, and 47 Playwright browser tests (45 claims/Challenge/reading checks and two complete accessibility gates). The unit suite pins both TEA1 vectors from Midnight Blue's `tests.c`, the register-recovery contract, the shared reading data, the rate and extrapolation arithmetic, and the sourced attack table. The browser suite adds real Pyodide recovery and negative controls, lifecycle guards, timeout termination and recovery, runtime-load failure, share-size failure, legacy deep links, and the visible Further reading section. It also preserves the existing worker-ordering, KAT, reduction, collision, timing-bound, extrapolation, and attack-table checks. The accessibility gate scans reachable desktop and 380px states, including a Challenge result and error, with axe WCAG A/AA rules plus arithmetic text contrast, non-text contrast, reflow, focus, motion, and keyboard-scroller checks.
+The suite contains **112 tests**: 50 Vitest unit tests, 15 standard-library Python-kit tests, and 47 Playwright browser tests (45 claims/Challenge/reading checks and two complete accessibility gates). The unit suite pins both TEA1 vectors from Midnight Blue's `tests.c`, the register-recovery contract, the shared reading data, the rate and extrapolation arithmetic, and the sourced attack table. The browser suite adds real Pyodide recovery and negative controls, lifecycle guards, timeout termination and recovery, runtime-load failure, share-size failure, legacy deep links, and the visible Further reading section. It also preserves the existing worker-ordering, KAT, reduction, collision, timing-bound, extrapolation, and attack-table checks. The accessibility gate scans reachable desktop and 380px states, including a Challenge result and error, with axe WCAG A/AA rules plus arithmetic text contrast, non-text contrast, reflow, focus, motion, and keyboard-scroller checks.
 
-Measured unit coverage: **94.22% statements**, **93.07% branches**, **92.10% functions**, and **94.60% lines**.
+Measured unit coverage: **96.88% statements**, **95.38% branches**, **94.73% functions**, and **97.54% lines**.
 
 Every row in `src/data/attacks.ts` was read from the primary paper's own summary table, and the file records which table. The claims suite fails if a row loses its citation or if a plotted bar stops matching its row.
 

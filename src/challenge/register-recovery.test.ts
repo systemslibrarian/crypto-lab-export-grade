@@ -151,6 +151,65 @@ describe('Export Grade register-recovery Challenge contract', () => {
     })).rejects.toThrow(/Over budget.*256/s);
   });
 
+  it('discloses only the public facts of a game', async () => {
+    const game = createRegisterRecoveryChallenge(platform());
+    const info = await game.oracles.info(undefined) as Record<string, unknown>;
+    expect(Object.keys(info).sort()).toEqual([
+      'frame_number', 'known_bytes', 'query_budget', 'return_bytes', 'target_stream', 'window_size', 'window_start',
+    ]);
+    expect(info.return_bytes).toBe(CHALLENGE_REGISTER_BYTES);
+    expect(info.query_budget).toBe(CHALLENGE_QUERY_BUDGET);
+    expect(info.window_start).toBe(fixture.register - (fixture.register % CHALLENGE_WINDOW_SIZE));
+    expect(Object.values(info)).not.toContain(fixture.register);
+  });
+
+  it('draws a fresh frame and register for every game', async () => {
+    const first = await createRegisterRecoveryChallenge().oracles.info(undefined) as Record<string, number>;
+    const second = await createRegisterRecoveryChallenge().oracles.info(undefined) as Record<string, number>;
+    // Equal frames have probability 2^-32 and equal windows 2^-24.
+    expect(first.frame_number).not.toBe(second.frame_number);
+    expect(first.window_start).not.toBe(second.window_start);
+    for (const info of [first, second]) expect(info.window_start % CHALLENGE_WINDOW_SIZE).toBe(0);
+  });
+
+  it('explains each outcome in plain words', async () => {
+    const answer = bytes(fixture.register.toString(16).padStart(8, '0'));
+    const won = createRegisterRecoveryChallenge(platform());
+    await won.oracles.keystream({ register: fixture.register, count: CHALLENGE_KNOWN_BYTES });
+    const win = await won.finish(won.parseResult(answer));
+    expect(win.title).toBe('Working register recovered');
+    expect(win.detail).toContain('queried its complete known stream');
+
+    const wrong = createRegisterRecoveryChallenge(platform());
+    await wrong.oracles.keystream({ register: fixture.register, count: CHALLENGE_KNOWN_BYTES });
+    const loss = await wrong.finish(wrong.parseResult(new Uint8Array(4)));
+    expect(loss.title).toBe('Working register rejected');
+    expect(loss.detail).toContain('do not equal this trial');
+
+    const unqueried = createRegisterRecoveryChallenge(platform());
+    const blind = await unqueried.finish(unqueried.parseResult(answer));
+    expect(blind.title).toBe('Working register rejected');
+    expect(blind.detail).toContain('does not contain its complete eight-byte known stream');
+  });
+
+  it('rejects every other query shape with its cause', async () => {
+    const start = fixture.window_start;
+    const cases: readonly [unknown, RegExp][] = [
+      [null, /expects \{ register/],
+      [[start, 1], /expects \{ register/],
+      [new Uint8Array(2), /expects \{ register/],
+      [{ register: start, count: 1, extra: 0 }, /exactly/],
+      [{ register: start + 0.5, count: 1 }, /register must be an integer/],
+      [{ register: String(start), count: 1 }, /register must be an integer/],
+      [{ register: start, count: 0 }, /1 through 8/],
+      [{ register: start, count: 1.5 }, /count must be an integer/],
+      [{ register: start, count: true }, /count must be an integer/],
+    ];
+    for (const [query, cause] of cases) {
+      await expect(createRegisterRecoveryChallenge(platform()).oracles.keystream(query)).rejects.toThrow(cause);
+    }
+  });
+
   it('rejects invalid platform samples before exposing an oracle', () => {
     expect(() => createRegisterRecoveryChallenge(platform({ frameNumber: -1 }))).toThrow(/frame number/);
     expect(() => createRegisterRecoveryChallenge(platform({ frameNumber: 0x1_0000_0000 }))).toThrow(/frame number/);

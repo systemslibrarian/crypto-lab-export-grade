@@ -24,6 +24,13 @@ const owners = {
   'three-byte return accepted': 'rejects malformed results and oracle inputs with their actual cause',
   'upper window endpoint accepted': 'rejects malformed results and oracle inputs with their actual cause',
   'out-of-range platform register accepted': 'rejects invalid platform samples before exposing an oracle',
+  'fixed frame for every game': 'draws a fresh frame and register for every game',
+  'fixed register for every game': 'draws a fresh frame and register for every game',
+  'info discloses the register': 'discloses only the public facts of a game',
+  'third info call allowed': 'enforces the query and public-call budgets',
+  'zero-byte count accepted': 'rejects every other query shape with its cause',
+  'fractional register accepted': 'rejects every other query shape with its cause',
+  'failure explanation picks the wrong cause': 'explains each outcome in plain words',
 };
 
 const mutations = [
@@ -41,6 +48,13 @@ const mutations = [
   ['three-byte return accepted', "{ exact: CHALLENGE_REGISTER_BYTES }", '{ min: CHALLENGE_REGISTER_BYTES - 1, max: CHALLENGE_REGISTER_BYTES }'],
   ['upper window endpoint accepted', 'register >= start + CHALLENGE_WINDOW_SIZE', 'register > start + CHALLENGE_WINDOW_SIZE'],
   ['out-of-range platform register accepted', 'secretRegister > 0xffff_ffff', 'secretRegister > 0x1_0000_0000'],
+  ['fixed frame for every game', 'frameNumber: randomWord,', 'frameNumber: () => 0x11111111,'],
+  ['fixed register for every game', 'register: randomWord,', 'register: () => 0xc24e273b,'],
+  ['info discloses the register', '          return_bytes: CHALLENGE_REGISTER_BYTES,', '          return_bytes: CHALLENGE_REGISTER_BYTES,\n          register: secret,'],
+  ['third info call allowed', 'publicLimit: 2,', 'publicLimit: 3,'],
+  ['zero-byte count accepted', 'count < 1 ||', 'count < 0 ||'],
+  ['fractional register accepted', "if (typeof register !== 'number' || !Number.isInteger(register)) {", "if (typeof register !== 'number') {"],
+  ['failure explanation picks the wrong cause', ': !exactRegister', ': exactRegister'],
 ];
 
 function run(command, args) {
