@@ -11,6 +11,14 @@
     "note": "The Cipher: The TEA1 reverse engineering and cipher description ground the real generator used by this exhibit. The Reduction: The TEA1 analysis identifies the eighty-bit input’s reduction to a thirty-two-bit internal key register. The Break: The practical attack discussion explains how known keystream validates candidates after the effective key reduction. Challenge: The paper describes how TEA1 turns the 80-bit key into a 32-bit register. This Challenge recovers that register from known keystream; it does not recover the 80-bit key."
   },
   {
+    "label": "The Wall",
+    "citation": "Cihangir Tezcan and Gregor Leander, “GPU Assisted Brute Force Cryptanalysis of GPRS, GSM, RFID, and TETRA,” IACR Transactions on Symmetric Cryptology, vol. 2025, no. 1, 2025, pp. 309–327.",
+    "doi": "10.46586/tosc.v2025.i1.309-327",
+    "catalogId": "CM024",
+    "checkedUtc": "2026-12-24",
+    "note": "The Wall: Measures optimized GPU brute-force rates for several short-key ciphers, including TETRA’s TEA3 rather than TEA1, and converts them into the number of GPUs needed to break each system in a year, a measured counterpart to the speed-up The Wall asks you to assume."
+  },
+  {
     "label": "Paper vs Practice",
     "citation": "National Institute of Standards and Technology (US), “Advanced Encryption Standard (AES),” Federal Information Processing Standards Publication 197-upd1, 2023.",
     "doi": "10.6028/NIST.FIPS.197-upd1",
@@ -47,5 +55,21 @@
     "catalogId": "EP2009-0317",
     "checkedUtc": "2026-12-13",
     "note": "Paper vs Practice: The attack model requires related keys and supplies the full-round AES-192 and AES-256 complexities shown here."
+  },
+  {
+    "label": "Paper vs Practice",
+    "citation": "Alex Biryukov, Dmitry Khovratovich and Ivica Nikolić, “Distinguisher and Related-Key Attack on the Full AES-256,” Advances in Cryptology — CRYPTO 2009, Lecture Notes in Computer Science, 2009, pp. 231–249.",
+    "doi": "10.1007/978-3-642-03356-8_14",
+    "catalogId": "CL35494",
+    "checkedUtc": "2026-12-24",
+    "note": "Paper vs Practice: Builds a chosen-key distinguisher for AES-256 and the first publicly known attack on the full 14-round AES-256, a related-key attack that works only for a weak class of keys and is the source of the weak-key row in Paper vs Practice."
+  },
+  {
+    "label": "Paper vs Practice",
+    "citation": "Jian Guo, Ling Song and Haoyang Wang, “Key Structures: Improved Related-Key Boomerang Attack Against the Full AES-256,” Information Security and Privacy — ACISP 2022, Lecture Notes in Computer Science, 2022, pp. 3–23.",
+    "doi": "10.1007/978-3-031-22301-3_1",
+    "catalogId": "CL4260",
+    "checkedUtc": "2026-12-24",
+    "note": "Paper vs Practice: Improves the related-key boomerang attack on the full AES-256 with key structures, trading many more related keys for lower time, and is the source of the key-structure row in Paper vs Practice."
   }
 ]

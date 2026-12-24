@@ -1,7 +1,21 @@
 {
-  "checkedUtc": "2026-12-13",
-  "scope": "One record for every DOI in src/reading.json, carried over from the notes this repository already kept in src/reading.ts and README.md: the relevant sections were read from the Master Catalog copies, and the DOI metadata was checked with Crossref on 2026-12-13. Nothing was looked up again when this file was made. No change to cryptographic code, attack exercises or research claims.",
+  "checkedUtc": "2026-12-24",
+  "scope": "One record for every DOI in src/reading.json, carried over from the notes this repository already kept in src/reading.ts and README.md: the relevant sections were read from the Master Catalog copies, and the DOI metadata was checked with Crossref on 2026-12-13. Nothing was looked up again when this file was made. No change to cryptographic code, attack exercises or research claims. The three records checked on 24 December 2026 were verified against OpenAlex, the source each record’s metadataSource names.",
   "records": [
+    {
+      "doi": "10.46586/tosc.v2025.i1.309-327",
+      "title": "GPU Assisted Brute Force Cryptanalysis of GPRS, GSM, RFID, and TETRA",
+      "authors": [
+        "Cihangir Tezcan",
+        "Gregor Leander"
+      ],
+      "year": 2025,
+      "venue": "IACR Transactions on Symmetric Cryptology, vol. 2025, no. 1, pp. 309–327",
+      "catalogId": "CM024",
+      "citation": "Cihangir Tezcan and Gregor Leander, “GPU Assisted Brute Force Cryptanalysis of GPRS, GSM, RFID, and TETRA,” IACR Transactions on Symmetric Cryptology, vol. 2025, no. 1, 2025, pp. 309–327.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2025.i1.309-327"
+    },
     {
       "doi": "10.6028/NIST.FIPS.197-upd1",
       "title": "Advanced Encryption Standard (AES)",
@@ -29,6 +43,36 @@
       "citation": "Alex Biryukov and Dmitry Khovratovich, “Related-Key Cryptanalysis of the Full AES-192 and AES-256,” Advances in Cryptology — ASIACRYPT 2009, Lecture Notes in Computer Science, 2009, pp. 1–18.",
       "verifiedWith": "Crossref",
       "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1007/978-3-642-03356-8_14",
+      "title": "Distinguisher and Related-Key Attack on the Full AES-256",
+      "authors": [
+        "Alex Biryukov",
+        "Dmitry Khovratovich",
+        "Ivica Nikolić"
+      ],
+      "year": 2009,
+      "venue": "Lecture Notes in Computer Science (Advances in Cryptology — CRYPTO 2009), pp. 231–249",
+      "catalogId": "CL35494",
+      "citation": "Alex Biryukov, Dmitry Khovratovich and Ivica Nikolić, “Distinguisher and Related-Key Attack on the Full AES-256,” Advances in Cryptology — CRYPTO 2009, Lecture Notes in Computer Science, 2009, pp. 231–249.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-03356-8_14"
+    },
+    {
+      "doi": "10.1007/978-3-031-22301-3_1",
+      "title": "Key Structures: Improved Related-Key Boomerang Attack Against the Full AES-256",
+      "authors": [
+        "Jian Guo",
+        "Ling Song",
+        "Haoyang Wang"
+      ],
+      "year": 2022,
+      "venue": "Lecture Notes in Computer Science (Information Security and Privacy — ACISP 2022), pp. 3–23",
+      "catalogId": "CL4260",
+      "citation": "Jian Guo, Ling Song and Haoyang Wang, “Key Structures: Improved Related-Key Boomerang Attack Against the Full AES-256,” Information Security and Privacy — ACISP 2022, Lecture Notes in Computer Science, 2022, pp. 3–23.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-031-22301-3_1"
     }
   ]
 }

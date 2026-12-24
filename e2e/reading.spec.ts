@@ -2,10 +2,13 @@ import { expect, test } from '@playwright/test';
 
 const EXPECTED = [
   'https://www.usenix.org/conference/usenixsecurity23/presentation/meijer',
+  'https://doi.org/10.46586/tosc.v2025.i1.309-327',
   'https://doi.org/10.6028/NIST.FIPS.197-upd1',
   'https://eprint.iacr.org/2011/449',
   'https://eprint.iacr.org/2014/932',
   'https://doi.org/10.1007/978-3-642-10366-7_1',
+  'https://doi.org/10.1007/978-3-642-03356-8_14',
+  'https://doi.org/10.1007/978-3-031-22301-3_1',
 ] as const;
 
 test('Further reading is visible outside main with pinned sources and matching DOI text', async ({ page }) => {
@@ -14,7 +17,7 @@ test('Further reading is visible outside main with pinned sources and matching D
   await expect(section).toBeVisible();
   await expect(page.locator('main #further-reading')).toHaveCount(0);
   await expect(section.getByRole('heading', { name: 'Further reading' })).toBeVisible();
-  await expect(section.locator('li')).toHaveCount(5);
+  await expect(section.locator('li')).toHaveCount(8);
   expect(await section.locator('li > a').evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href))).toEqual(EXPECTED);
   for (const link of await section.locator('a[href^="https://doi.org/"]').all()) {
     const href = await link.getAttribute('href');
