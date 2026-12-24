@@ -1,113 +1,113 @@
 {
-  "recordedAt": "2026-12-24T01:06:40.501Z",
+  "recordedAt": "2026-12-24T01:42:33.940Z",
   "baselinePassed": true,
-  "baselineArtifactSha256": "6424a1fb843d52cb4153a91596ecc7e15e7d473efe84665cf71dc725ea04d6ff",
+  "baselineArtifactSha256": "3940bfb96eebe6317a43ffc5346627ef8348a108c3ca4198255aeec13b814167",
   "sourceSha256": "39995ae0d67d393292875fb4fcf580cce9379b1be5b045a7b8c0cd43ae7bcc72",
   "mutations": [
     {
       "name": "transcript condition omitted from win",
       "owner": "wins only for the exact big-endian register after its full known stream was queried",
-      "mutantArtifactSha256": "bb5254eea5f9017be6b2c418b8b269840cf2c5a6f80576cfb1fcddd32a4f3870",
+      "mutantArtifactSha256": "c86ff7c0042b699cfdf474ce41a3bd464a5f05c5a81cba8e7f4940c0dd9cd6ae",
       "killed": true
     },
     {
       "name": "wrong register marked exact",
       "owner": "wins only for the exact big-endian register after its full known stream was queried",
-      "mutantArtifactSha256": "5dc08c8ad8cfe3edc156232d9420ff4fd5dcce6a5da00f60a85630d788fab3cb",
+      "mutantArtifactSha256": "65b678d6f16b09ce3a7cad3edcdfead3a358bc4bf82b29f8fffc46a8b272a1b4",
       "killed": true
     },
     {
       "name": "last register byte ignored",
       "owner": "wins only for the exact big-endian register after its full known stream was queried",
-      "mutantArtifactSha256": "72abfc86bfc65c16168157ee6e6f8113269e7f54a0d52970c88f57aad159a529",
+      "mutantArtifactSha256": "588ca2be4fca4cacf93ea5ecd7d6754a2ccd2e27bc7f1c8fff083a222a19f07d",
       "killed": true
     },
     {
       "name": "withheld comparison forced true",
       "owner": "wins only for the exact big-endian register after its full known stream was queried",
-      "mutantArtifactSha256": "99755d6ce2668a7c0fb22f71084eb81a322b6d200d5fb4a2e99323bd2fcb3e21",
+      "mutantArtifactSha256": "446049331882a90116d20c919ee91df27dd77dd70efdbb0c013f6f9e567abfdb",
       "killed": true
     },
     {
       "name": "one-byte query accepted as full evidence",
       "owner": "wins only for the exact big-endian register after its full known stream was queried",
-      "mutantArtifactSha256": "8ede71e1d0957f44c334f11fbea4f3901f3f5317b99e72a8857b3186a6f26876",
+      "mutantArtifactSha256": "5c1595aadbbf9a332d69ef6ab0a8d00878a3ce4e2403bd59ba592508e7b9474b",
       "killed": true
     },
     {
       "name": "big-endian high byte decoded from the tail",
       "owner": "wins only for the exact big-endian register after its full known stream was queried",
-      "mutantArtifactSha256": "b354684381e1da0847ac56aebd7e150bb3393853ed6cc29124375baae9be06e4",
+      "mutantArtifactSha256": "373ae19bbd40b219e4c856e47bc50462a7bb48db1ea0acdd30a05a2f509c0dae",
       "killed": true
     },
     {
       "name": "two-hundred-fifty-seventh query allowed",
       "owner": "enforces the query and public-call budgets",
-      "mutantArtifactSha256": "e9dcf6d134a8b387e4013637d5f4a72ca2f10634f48b979b7a20475f9e0cacd3",
+      "mutantArtifactSha256": "8d57d6405af5431500a84d29e6dd03c7607aca7c5c4bc462df3075ed5ded1146",
       "killed": true
     },
     {
       "name": "three-byte return accepted",
       "owner": "rejects malformed results and oracle inputs with their actual cause",
-      "mutantArtifactSha256": "c317abf941bed681fb764dae0e00afcf373942eeeffaa4e24d82ea08c53566ad",
+      "mutantArtifactSha256": "b4cad366360e14c90e37d47e9c47beff1fc40ec1dadf297807b7551285f71deb",
       "killed": true
     },
     {
       "name": "upper window endpoint accepted",
       "owner": "rejects malformed results and oracle inputs with their actual cause",
-      "mutantArtifactSha256": "793ac2418c0639d6c1c4803e7454152939bc36f9ca0d83876aa36789adfc2f8e",
+      "mutantArtifactSha256": "bdb50ad8ecf9839012ebb0404e537564aa55174ba98b98f43300cc2071e1577e",
       "killed": true
     },
     {
       "name": "out-of-range platform register accepted",
       "owner": "rejects invalid platform samples before exposing an oracle",
-      "mutantArtifactSha256": "37a430878eb54b1218aa9f347b9e3c25c539b4286d18ec3d1af67f807e0f0998",
+      "mutantArtifactSha256": "32332f35ad9d15d7e6d6e68f40da4ea295ce6f2d99a606a27176b678a40bb2c4",
       "killed": true
     },
     {
       "name": "fixed frame for every game",
       "owner": "draws a fresh frame and register for every game",
-      "mutantArtifactSha256": "22ba57fe69bca9f66a3972625198ec6af591d9a288b4571b9f7aa466ff0f80e3",
+      "mutantArtifactSha256": "1689e37819f456f6decab58a81758554c3b5d4c28556354fa7156a2eb477b00f",
       "killed": true
     },
     {
       "name": "fixed register for every game",
       "owner": "draws a fresh frame and register for every game",
-      "mutantArtifactSha256": "a8479f1e81214c639a52162a2d59fa6bfa6e87229284ef9c3cb989b325169e4e",
+      "mutantArtifactSha256": "0ce9b0f6be63f75a3acb285abf50b0389eab03ade5d35b90071afae2af725d17",
       "killed": true
     },
     {
       "name": "info discloses the register",
       "owner": "discloses only the public facts of a game",
-      "mutantArtifactSha256": "dc71222d463bceb7528f42a64cbef5a51e6d63865ddca90f2b26a953838d4ede",
+      "mutantArtifactSha256": "158f817cbc453cc649c5919cc7b0341c882ee4ba543c2748a68636851075920f",
       "killed": true
     },
     {
       "name": "third info call allowed",
       "owner": "enforces the query and public-call budgets",
-      "mutantArtifactSha256": "965bee8fa52c826f5bd584fc1a339f1a30753e9e698b4ff09622a7c87ab2a6c8",
+      "mutantArtifactSha256": "725782bab33c1b5bd0f784cc3c1e92f430af74afb245a9ead084a0bad5792f18",
       "killed": true
     },
     {
       "name": "zero-byte count accepted",
       "owner": "rejects every other query shape with its cause",
-      "mutantArtifactSha256": "410a258b7e590bb6d97aee0b8925c6dd23e61045a94b76b780ab229436e4b145",
+      "mutantArtifactSha256": "d4bf688a0e46c52daa6b2682f6d281d0eba21353ddc5f066bdba2429c3beca29",
       "killed": true
     },
     {
       "name": "fractional register accepted",
       "owner": "rejects every other query shape with its cause",
-      "mutantArtifactSha256": "01c1b4482c7719a31aad1c03c5fc84c07b3a29e9c96f2569c66eee584250aa51",
+      "mutantArtifactSha256": "e2fc28f2e058135134526037284b4318ebc87a969110d081cbfaaec7d1fa771a",
       "killed": true
     },
     {
       "name": "failure explanation picks the wrong cause",
       "owner": "explains each outcome in plain words",
-      "mutantArtifactSha256": "9aafde230b389d3ce33116780cd14d3c258696f5210a5e93f9d0103491196f5d",
+      "mutantArtifactSha256": "408db377372840cd4b74f54265288f35a5d1bbf47691805380d273c7b9617b9f",
       "killed": true
     }
   ],
   "restored": true,
-  "restoredArtifactSha256": "6424a1fb843d52cb4153a91596ecc7e15e7d473efe84665cf71dc725ea04d6ff",
+  "restoredArtifactSha256": "3940bfb96eebe6317a43ffc5346627ef8348a108c3ca4198255aeec13b814167",
   "allKilled": true
 }

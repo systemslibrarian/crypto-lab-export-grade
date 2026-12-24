@@ -595,6 +595,8 @@ td:last-child { color: var(--signal); }
 
 @media (max-width: 640px) {
   .cl-hero { flex-direction: column; }
+  /* In a column the 22rem flex-basis is a height: it held a tall empty gap under the intro. */
+  .cl-hero-main { flex-basis: auto; }
   .cl-hero-why { flex-basis: auto; width: 100%; }
   .page-shell { width: min(100% - 1.2rem, 1180px); }
   .control-row { grid-template-columns: 1fr; }
