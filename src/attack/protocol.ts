@@ -15,7 +15,7 @@ export interface CancelAttackMessage {
 export type AttackRequest = StartAttackMessage | CancelAttackMessage;
 
 // `elapsedMs` is the wall clock around the search loop that already runs. It adds
-// no work and starts no second search; Exhibit 5 divides `checked` by it to get
+// no work and starts no second search; Exhibit 4 divides `checked` by it to get
 // the only rate this page ever quotes.
 interface AttackProgressFields {
   requestId: number;

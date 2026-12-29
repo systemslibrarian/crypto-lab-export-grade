@@ -1,4 +1,4 @@
-// Exhibit 6's single sourced data file.
+// Exhibit 5's single sourced data file.
 //
 // EVERY row below was read out of the primary paper's own summary table, not out
 // of a survey, a Wikipedia entry, or anybody's memory. The `locator` field names
@@ -333,7 +333,7 @@ export const PUBLISHED_ATTACKS: PublishedAttack[] = [
   },
 ];
 
-/** The brute-force lines Exhibit 6 plots every attack against. */
+/** The brute-force lines Exhibit 5 plots every attack against. */
 export const BRUTE_FORCE_LINES: { keyBits: 128 | 192 | 256; label: string }[] = [
   { keyBits: 128, label: 'AES-128 brute force' },
   { keyBits: 192, label: 'AES-192 brute force' },

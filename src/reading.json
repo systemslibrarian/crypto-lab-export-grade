@@ -28,7 +28,7 @@
   },
   {
     "label": "Paper vs Practice",
-    "citation": "Andrey Bogdanov, Dmitry Khovratovich and Christian Rechberger, “Biclique Cryptanalysis of the Full AES,” IACR Cryptology ePrint Archive, Report 2011/449, 2011.",
+    "citation": "Andrey Bogdanov, Dmitry Khovratovich and Christian Rechberger, “Biclique Cryptanalysis of the Full AES,” IACR Cryptology ePrint Archive, Report 2011/449, 2011. Published in Advances in Cryptology – ASIACRYPT 2011, Lecture Notes in Computer Science 7073, doi:10.1007/978-3-642-25385-0_19.",
     "doi": null,
     "officialSource": "https://eprint.iacr.org/2011/449",
     "linkLabel": "Official source (no DOI)",
@@ -39,7 +39,7 @@
   },
   {
     "label": "Paper vs Practice",
-    "citation": "Andrey Bogdanov, Donghoon Chang, Mohona Ghosh and Somitra Kumar Sanadhya, “Bicliques with Minimal Data and Time Complexity for AES,” IACR Cryptology ePrint Archive, Report 2014/932, 2014.",
+    "citation": "Andrey Bogdanov, Donghoon Chang, Mohona Ghosh and Somitra Kumar Sanadhya, “Bicliques with Minimal Data and Time Complexity for AES,” IACR Cryptology ePrint Archive, Report 2014/932, 2014. Published in Information Security and Cryptology – ICISC 2014, pp. 160–174, doi:10.1007/978-3-319-15943-0_10.",
     "doi": null,
     "officialSource": "https://eprint.iacr.org/2014/932",
     "linkLabel": "Official source (no DOI)",

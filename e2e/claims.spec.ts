@@ -137,9 +137,9 @@ test('tablist supports roving keyboard navigation', async ({ page }) => {
   await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
 });
 
-// --- Exhibit 5: The Wall ----------------------------------------------------
+// --- Exhibit 4: The Wall ----------------------------------------------------
 
-/** Run the real Exhibit 3 search, then open Exhibit 5 with the rate it produced. */
+/** Run the real Exhibit 3 search, then open Exhibit 4 with the rate it produced. */
 async function measureThenOpenWall(page: Page): Promise<void> {
   await page.getByRole('tab', { name: /The Break/ }).click();
   await page.getByRole('button', { name: 'Start real search' }).click();
@@ -294,7 +294,7 @@ test('the wall verdict names the register, the label, and 128 bits from one rate
   expect(verdict).toMatch(/128 would take .+ × 10\^\d+ years/);
 });
 
-// --- Exhibit 6: Paper vs Practice -------------------------------------------
+// --- Exhibit 5: Paper vs Practice -------------------------------------------
 
 test('every plotted attack matches its row in the sourced table', async ({ page }) => {
   await page.getByRole('tab', { name: /Paper vs Practice/ }).click();

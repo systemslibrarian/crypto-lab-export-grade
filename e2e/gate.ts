@@ -223,14 +223,14 @@ export async function driveAllStates(page: Page, viewportLabel: string): Promise
   await page.getByRole('button', { name: 'Generate keystream' }).click();
   await expect(page.locator('#cipher-error')).toBeHidden();
 
-  // Exhibit 5 before any search has run: inert, and a real reachable state.
+  // Exhibit 4 before any search has run: inert, and a real reachable state.
   await page.getByRole('tab', { name: /The Wall/ }).click();
   await expect(page.locator('#wall-absent')).toBeVisible();
   await expect(page.locator('#wall-absent')).toHaveAttribute('data-rate', 'absent');
   await expect(page.locator('#wall-body')).toBeHidden();
   await scanAt('wall inert with no measured rate');
 
-  // Exhibit 6 needs no rate, so it renders its sourced table from the start.
+  // Exhibit 5 needs no rate, so it renders its sourced table from the start.
   await page.getByRole('tab', { name: /Paper vs Practice/ }).click();
   await expect(page.locator('#paper-verdict')).toHaveAttribute('data-claim', 'academically-broken');
   await scanAt('attack table before any rate exists');

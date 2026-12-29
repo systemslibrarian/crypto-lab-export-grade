@@ -484,7 +484,7 @@ td:last-child { color: var(--signal); }
   #further-reading { padding: 1rem 0.9rem 0.85rem; }
 }
 
-/* --- Exhibit 5 (The Wall) and Exhibit 6 (Paper vs Practice) ---------------- */
+/* --- Exhibit 4 (The Wall) and Exhibit 5 (Paper vs Practice) ---------------- */
 
 .wall-absent { border-color: var(--warning); color: var(--warning); }
 

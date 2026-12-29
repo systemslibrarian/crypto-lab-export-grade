@@ -1,4 +1,4 @@
-// Exhibit 5 arithmetic. Nothing here searches anything: it divides the count the
+// Exhibit 4 arithmetic. Nothing here searches anything: it divides the count the
 // Exhibit 3 worker already reports by the time that same run already took, then
 // projects that one number across larger keyspaces. Every result is an
 // extrapolation and the UI is required to say so.
@@ -114,7 +114,7 @@ export interface KeyspaceTarget {
   thisLab?: 'measured' | 'labelled';
 }
 
-/** The log2 axis for Exhibit 5, smallest keyspace first. */
+/** The log2 axis for Exhibit 4, smallest keyspace first. */
 export const KEYSPACE_TARGETS: KeyspaceTarget[] = [
   {
     bits: 32,
@@ -134,7 +134,7 @@ export const KEYSPACE_TARGETS: KeyspaceTarget[] = [
     detail: 'The ten key bytes the cipher accepts before initialization discards their entropy.',
     thisLab: 'labelled',
   },
-  { bits: 128, label: 'AES-128 key', detail: 'Exhibit 6 plots the published attacks against this line.' },
+  { bits: 128, label: 'AES-128 key', detail: 'Exhibit 5 plots the published attacks against this line.' },
   { bits: 256, label: 'AES-256 key', detail: 'The largest AES key size.' },
 ];
 

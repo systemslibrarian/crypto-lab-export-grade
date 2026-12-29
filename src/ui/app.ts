@@ -398,7 +398,7 @@ function retireAttack(message: string): void {
 }
 
 /**
- * Exhibit 5's only input. The worker has already done this work and already
+ * Exhibit 4's only input. The worker has already done this work and already
  * reported both numbers; this divides them. It starts no search and adds no
  * timing of its own, and it refuses to record anything when nothing was tested.
  */
@@ -604,7 +604,7 @@ for (const input of [keyInput, frameInput, lengthInput]) {
 keyInput.addEventListener('input', renderReduction);
 
 // ---------------------------------------------------------------------------
-// Exhibit 5 — The Wall
+// Exhibit 4 — The Wall
 // ---------------------------------------------------------------------------
 
 const wallAbsent = requireElement<HTMLDivElement>('wall-absent');
@@ -672,7 +672,7 @@ interface ChartRow {
   bits: number;
   headline: string;
   detail: string;
-  /** Right-hand value: a duration for Exhibit 5, a complexity for Exhibit 6. */
+  /** Right-hand value: a duration for Exhibit 4, a complexity for Exhibit 5. */
   value: string;
   kind: 'target' | 'mark';
   state?: string;
@@ -819,7 +819,7 @@ function renderWall(): void {
 }
 
 // ---------------------------------------------------------------------------
-// Exhibit 6 — Paper vs Practice
+// Exhibit 5 — Paper vs Practice
 // ---------------------------------------------------------------------------
 
 const paperChart = requireElement<HTMLDivElement>('paper-chart');
@@ -973,7 +973,7 @@ function renderContrast(): void {
   }
 
   // Deliberately unscaled. This panel says "the rate your own browser measured",
-  // so it uses that rate and nothing else — a multiplier typed into Exhibit 5
+  // so it uses that rate and nothing else — a multiplier typed into Exhibit 4
   // would make the sentence false.
   const bound = measuredRate.floored ? '≥ ' : measuredRate.timerLimited ? '≤ ' : '';
   contrastTea1.textContent = bound + formatDuration(
